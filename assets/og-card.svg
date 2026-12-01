@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="areaGrad" x1="720" y1="470" x2="1100" y2="155" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F5C6E" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#0F5C6E" stop-opacity="0.24"/>
+    </linearGradient>
+    <linearGradient id="accentBand" x1="720" y1="470" x2="1100" y2="275" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9A4E22" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#9A4E22" stop-opacity="0.20"/>
+    </linearGradient>
+  </defs>
+  <!-- Warm editorial paper background -->
+  <rect width="1200" height="630" fill="#FAF9F6"/>
+  <rect x="0" y="0" width="1200" height="8" fill="#0F5C6E"/>
+  <rect x="44" y="44" width="1112" height="542" rx="16" fill="#FFFFFF" stroke="#E5E1D8" stroke-width="1.5"/>
+
+  <!-- Left editorial typography column -->
+  <text x="92" y="122" fill="#0F5C6E" font-family="Menlo, Monaco, monospace" font-size="16" font-weight="600" letter-spacing="1.8">SOMATIC SELECTION · COMPUTATIONAL GENOMICS · TRIAL SAFETY</text>
+  <text x="90" y="196" fill="#17191C" font-family="Georgia, 'Times New Roman', serif" font-size="64" font-weight="600">Zhida Xu</text>
+  <text x="92" y="242" fill="#4A525D" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="500">M.Sc. / M.Med. Candidate in Biomedical Engineering</text>
+  <text x="92" y="274" fill="#69727E" font-family="Helvetica, Arial, sans-serif" font-size="19">School of Biomedical Engineering · Hubei University of Medicine</text>
+
+  <line x1="92" y1="308" x2="628" y2="308" stroke="#E5E1D8" stroke-width="1.5"/>
+
+  <text x="92" y="350" fill="#17191C" font-family="Helvetica, Arial, sans-serif" font-size="18.5">Open-source computational pipelines, interactive atlases, and</text>
+  <text x="92" y="378" fill="#17191C" font-family="Helvetica, Arial, sans-serif" font-size="18.5">reproducible statistical benchmarks across somatic selection in</text>
+  <text x="92" y="406" fill="#17191C" font-family="Helvetica, Arial, sans-serif" font-size="18.5">aging, functional evidence calibration, and clinical trial safety.</text>
+
+  <!-- Key verified public metrics row -->
+  <g transform="translate(92, 444)">
+    <rect x="0" y="0" width="166" height="68" rx="8" fill="#FAF9F6" stroke="#E5E1D8"/>
+    <text x="16" y="32" fill="#0F5C6E" font-family="Georgia, serif" font-size="26" font-weight="700">9 MIT</text>
+    <text x="16" y="54" fill="#4A525D" font-family="Helvetica, Arial, sans-serif" font-size="13">Public Repositories</text>
+
+    <rect x="180" y="0" width="166" height="68" rx="8" fill="#FAF9F6" stroke="#E5E1D8"/>
+    <text x="196" y="32" fill="#0F5C6E" font-family="Georgia, serif" font-size="26" font-weight="700">3 DOIs</text>
+    <text x="196" y="54" fill="#4A525D" font-family="Helvetica, Arial, sans-serif" font-size="13">medRxiv + 3 Zenodo</text>
+
+    <rect x="360" y="0" width="176" height="68" rx="8" fill="#FAF9F6" stroke="#E5E1D8"/>
+    <text x="376" y="32" fill="#9A4E22" font-family="Georgia, serif" font-size="26" font-weight="700">201,720</text>
+    <text x="376" y="54" fill="#4A525D" font-family="Helvetica, Arial, sans-serif" font-size="13">Calibrated Claims</text>
+  </g>
+
+  <text x="92" y="554" fill="#0F5C6E" font-family="Menlo, Monaco, monospace" font-size="16" font-weight="600">zxu69461-creator.github.io</text>
+  <text x="388" y="554" fill="#69727E" font-family="Menlo, Monaco, monospace" font-size="15">ORCID 0009-0003-5277-7161</text>
+
+  <!-- Right editorial calibration-motif panel -->
+  <rect x="668" y="96" width="444" height="444" rx="14" fill="#F3F1EB" stroke="#E5E1D8" stroke-width="1.2"/>
+  <g stroke="#4A525D" stroke-opacity="0.18" stroke-width="1.2">
+    <line x1="720" y1="168" x2="720" y2="466"/>
+    <line x1="720" y1="466" x2="1076" y2="466"/>
+    <line x1="720" y1="392" x2="1076" y2="392" stroke-dasharray="4 5"/>
+    <line x1="720" y1="318" x2="1076" y2="318" stroke-dasharray="4 5"/>
+    <line x1="720" y1="244" x2="1076" y2="244" stroke-dasharray="4 5"/>
+    <line x1="809" y1="168" x2="809" y2="466" stroke-dasharray="4 5"/>
+    <line x1="898" y1="168" x2="898" y2="466" stroke-dasharray="4 5"/>
+    <line x1="987" y1="168" x2="987" y2="466" stroke-dasharray="4 5"/>
+  </g>
+  <line x1="720" y1="466" x2="1070" y2="180" stroke="#4A525D" stroke-opacity="0.34" stroke-width="1.6" stroke-dasharray="6 6"/>
+  <path d="M720 466 C790 434, 854 382, 916 324 C974 270, 1024 220, 1070 190 L1070 466 Z" fill="url(#areaGrad)"/>
+  <path d="M720 466 C794 452, 864 426, 932 390 C990 360, 1032 324, 1070 292 L1070 338 C1032 366, 986 398, 930 422 C862 446, 790 462, 720 466 Z" fill="url(#accentBand)"/>
+  <path d="M720 466 C790 434, 854 382, 916 324 C974 270, 1024 220, 1070 190" stroke="#0F5C6E" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M720 466 C794 454, 864 432, 932 400 C990 372, 1032 340, 1070 310" stroke="#9A4E22" stroke-width="2.8" stroke-linecap="round"/>
+  <g stroke="#0F5C6E" stroke-width="1.8" stroke-opacity="0.72">
+    <line x1="772" y1="416" x2="772" y2="452"/>
+    <line x1="836" y1="368" x2="836" y2="412"/>
+    <line x1="904" y1="306" x2="904" y2="354"/>
+    <line x1="972" y1="244" x2="972" y2="294"/>
+    <line x1="1034" y1="192" x2="1034" y2="238"/>
+  </g>
+  <g fill="#0F5C6E">
+    <circle cx="772" cy="434" r="5.5"/>
+    <circle cx="836" cy="390" r="6"/>
+    <circle cx="904" cy="330" r="6.5"/>
+    <circle cx="972" cy="269" r="6"/>
+    <circle cx="1034" cy="215" r="6.5"/>
+  </g>
+  <g fill="#9A4E22">
+    <circle cx="802" cy="446" r="4.8"/>
+    <circle cx="876" cy="422" r="5.2"/>
+    <circle cx="950" cy="388" r="5.5"/>
+    <circle cx="1020" cy="346" r="5.8"/>
+  </g>
+  <text x="720" y="138" fill="#4A525D" font-family="Menlo, Monaco, monospace" font-size="13.5" font-weight="600">GENOME-WIDE &amp; TRIAL EVIDENCE CALIBRATION</text>
+  <text x="1072" y="182" text-anchor="end" fill="#0F5C6E" font-family="Menlo, Monaco, monospace" font-size="13" font-weight="600">SOMATIC / GWAS / CRISPR</text>
+  <text x="1072" y="284" text-anchor="end" fill="#9A4E22" font-family="Menlo, Monaco, monospace" font-size="13" font-weight="600">TRIAL EXCESS</text>
+  <text x="720" y="502" fill="#4A525D" font-family="Menlo, Monaco, monospace" font-size="13">PUBLISHED CLAIMS</text>
+  <text x="1076" y="502" text-anchor="end" fill="#4A525D" font-family="Menlo, Monaco, monospace" font-size="13">CALIBRATED SUPPORT</text>
+</svg>

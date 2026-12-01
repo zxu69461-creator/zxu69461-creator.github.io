@@ -4,7 +4,7 @@
     "email": "xuzhida2026@163.com",
     "orcid": "0009-0003-5277-7161",
     "github": "zxu69461-creator",
-    "last_audited": "2026-11-26",
+    "last_audited": "2026-12-01",
     "policy": "Public-only verified repositories, interactive web tools, Zenodo archives, and live medRxiv preprints."
   },
   "works": [
@@ -85,18 +85,19 @@
       ],
       "badges": [
         "Python CLI",
-        "GRCm38 & GRCm39",
+        "Zenodo DOI",
         "MIT License"
       ],
       "badges_zh": [
         "Python 命令行",
-        "GRCm38 与 GRCm39",
+        "Zenodo DOI",
         "MIT 协议"
       ],
       "links": {
-        "repo": "https://github.com/zxu69461-creator/flank129"
+        "repo": "https://github.com/zxu69461-creator/flank129",
+        "zenodo": "https://doi.org/10.5281/zenodo.24309333"
       },
-      "bibtex": "@software{xu2026flank129,\n  author = {Xu, Zhida},\n  title = {flank129: Call knockout-only 129-strain DNA around a targeted gene from a knockout mouse study's own RNA-seq reads},\n  year = {2026},\n  url = {https://github.com/zxu69461-creator/flank129}\n}"
+      "bibtex": "@software{xu2026flank129,\n  author = {Xu, Zhida},\n  title = {flank129: Call knockout-only 129-strain DNA around a targeted gene from a knockout mouse study's own RNA-seq reads},\n  year = {2026},\n  publisher = {Zenodo},\n  doi = {10.5281/zenodo.24309333},\n  url = {https://github.com/zxu69461-creator/flank129}\n}"
     },
     {
       "id": "depclaims",
@@ -129,18 +130,63 @@
       ],
       "badges": [
         "Python Package",
-        "CC BY 4.0 Atlas",
-        "MIT License"
+        "Zenodo DOI",
+        "CC BY 4.0 Atlas"
       ],
       "badges_zh": [
         "Python 工具包",
-        "CC BY 4.0 图谱",
+        "Zenodo DOI",
+        "CC BY 4.0 图谱"
+      ],
+      "links": {
+        "repo": "https://github.com/zxu69461-creator/depclaims",
+        "zenodo": "https://doi.org/10.5281/zenodo.24487218"
+      },
+      "bibtex": "@software{xu2026depclaims,\n  author = {Xu, Zhida and Cheng, Junhua and Pan, Mengjie and Chen, Xiaping and Luo, Jie and Zhu, Xiaohu and Guo, Xingrong},\n  title = {depclaims: Published cancer cell growth claims calibrated against genome-wide CRISPR and RNAi screens},\n  year = {2026},\n  publisher = {Zenodo},\n  doi = {10.5281/zenodo.24487218},\n  url = {https://github.com/zxu69461-creator/depclaims}\n}"
+    },
+    {
+      "id": "aging-blood-chromatin-selection",
+      "title": "Aging human blood selects for heterozygous loss of developmental chromatin regulators",
+      "title_zh": "人类衰老血液对发育染色质调控因子杂合缺失的体细胞选择",
+      "subtitle": "Genome-wide somatic selection scan across gnomAD v4.1 exomes, genomes, UK Biobank splits, and paired blood–tumor MSK-CH sequencing",
+      "subtitle_zh": "基于 gnomAD v4.1 外显子组/全基因组、UK Biobank 分层与配对血–瘤 MSK-CH 测序的全基因组体细胞选择扫描",
+      "category": "genomics",
+      "category_label": "Genomics & Disease Genetics",
+      "category_label_zh": "基因组学与疾病遗传",
+      "kind": "Public Code & Result Archive",
+      "kind_zh": "公开代码与结果归档",
+      "date": "2026-11",
+      "date_display": "Nov 2026",
+      "date_display_zh": "2026年11月",
+      "authors": "Xu Z, Cheng J, Chen X, Luo J, Guo X, Zhu X",
+      "summary": "Tests 13,705 human genes in gnomAD v4.1 exomes for positive somatic selection of truncating singletons by comparing low-allele-balance truncating alleles against each gene's own synonymous singletons and constraint-matched genes (LOEUF decile offset), identifying 45 FDR < 0.05 genes (7 classical clonal hematopoiesis and 38 non-classical, including 28 depth-robust genes such as ARID1A, ARID2, KMT2C, SRCAP, NIPBL, and MGA) with replication across gnomAD genomes, non-UKB splits, and blood-specific dNdScv in MSK-CH/MSK-CHORD across 15 public TSV result tables.",
+      "summary_zh": "在 gnomAD v4.1 外显子组中对 13,705 个人类基因系统检验截短单变异的正向体细胞选择信号：以各基因自身同义单变异及同 LOEUF 约束分位基因作校准基准，检出 45 个 FDR < 0.05 基因（7 个经典克隆性造血基因与 38 个非经典基因，含 28 个高深度稳健基因如 ARID1A、ARID2、KMT2C、SRCAP、NIPBL 与 MGA），并在 gnomAD 全基因组、非 UK Biobank 分层及 MSK-CH/MSK-CHORD 血液特异 dNdScv 中完成独立验证，公开发布 15 份机读 TSV 结果表与完整分析代码。",
+      "metrics": [
+        "13,705 genes tested",
+        "45 FDR < 0.05 (38 novel)",
+        "28 depth-robust genes",
+        "gnomAD v4.1 + MSK-CH dN/dS"
+      ],
+      "metrics_zh": [
+        "13,705 个基因扫描",
+        "45 个显著基因（38 个非经典）",
+        "28 个高深度稳健基因",
+        "gnomAD v4.1 + MSK-CH dN/dS"
+      ],
+      "badges": [
+        "Somatic Selection",
+        "15 Result Tables",
+        "MIT License"
+      ],
+      "badges_zh": [
+        "体细胞选择",
+        "15 份结果表",
         "MIT 协议"
       ],
       "links": {
-        "repo": "https://github.com/zxu69461-creator/depclaims"
+        "repo": "https://github.com/zxu69461-creator/aging-blood-chromatin-selection"
       },
-      "bibtex": "@software{xu2026depclaims,\n  author = {Xu, Zhida and Cheng, Junhua and Pan, Mengjie and Chen, Xiaping and Luo, Jie and Zhu, Xiaohu and Guo, Xingrong},\n  title = {depclaims: Published cancer cell growth claims calibrated against genome-wide CRISPR and RNAi screens},\n  year = {2026},\n  url = {https://github.com/zxu69461-creator/depclaims}\n}"
+      "bibtex": "@misc{xu2026agingbloodchromatin,\n  author = {Xu, Zhida and Cheng, Junhua and Chen, Xiaping and Luo, Jie and Guo, Xingrong and Zhu, Xiaohu},\n  title = {Aging human blood selects for heterozygous loss of developmental chromatin regulators: analysis code and per-gene results},\n  year = {2026},\n  url = {https://github.com/zxu69461-creator/aging-blood-chromatin-selection}\n}"
     },
     {
       "id": "hand-shoulder-genetic-axes",
