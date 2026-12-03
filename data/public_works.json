@@ -4,8 +4,8 @@
     "email": "xuzhida2026@163.com",
     "orcid": "0009-0003-5277-7161",
     "github": "zxu69461-creator",
-    "last_audited": "2026-12-01",
-    "policy": "Public-only verified repositories, interactive web tools, Zenodo archives, and live medRxiv preprints."
+    "last_audited": "2026-12-03",
+    "policy": "Public-only verified repositories, interactive web tools, Zenodo archives, and live Research Square / medRxiv preprints."
   },
   "works": [
     {
@@ -143,6 +143,61 @@
         "zenodo": "https://doi.org/10.5281/zenodo.24487218"
       },
       "bibtex": "@software{xu2026depclaims,\n  author = {Xu, Zhida and Cheng, Junhua and Pan, Mengjie and Chen, Xiaping and Luo, Jie and Zhu, Xiaohu and Guo, Xingrong},\n  title = {depclaims: Published cancer cell growth claims calibrated against genome-wide CRISPR and RNAi screens},\n  year = {2026},\n  publisher = {Zenodo},\n  doi = {10.5281/zenodo.24487218},\n  url = {https://github.com/zxu69461-creator/depclaims}\n}"
+    },
+    {
+      "id": "genetic-content-of-diagnostic-codes",
+      "title": "Summary HLA allele frequencies reveal the hidden disease composition of diagnostic codes across four biobanks",
+      "title_zh": "汇总 HLA 等位基因频率揭示四大生物样本库临床诊断编码的隐藏疾病构成",
+      "subtitle": "HLA-based disease decomposition atlas (hlacontent) across 1,677 FinnGen endpoints, Estonian Biobank, UK Biobank, and Million Veteran Program",
+      "subtitle_zh": "基于 86 个经典 HLA 等位基因跨四大生物样本库与三大人群的临床诊断编码疾病构成图谱（hlacontent）",
+      "category": "genomics",
+      "category_label": "Genomics & Disease Genetics",
+      "category_label_zh": "基因组学与疾病遗传",
+      "kind": "Research Square Preprint & Code",
+      "kind_zh": "Research Square 预印本与代码",
+      "date": "2026-12",
+      "date_display": "Dec 2026",
+      "date_display_zh": "2026年12月",
+      "authors": "Xu Z†, Cheng J†, Chen X, Luo J, Guo X*, Zhu X*",
+      "summary": "Decomposes excess frequencies of 86 classical HLA alleles across 1,677 FinnGen endpoints (519,972 participants) into seven anchor-disease profiles via weighted non-negative least squares, yielding an atlas of 636 signals in 442 diagnostic codes (e.g., 0.95 coeliac equivalents in dermatitis herpetiformis) that tracks national registers (r = 0.93) and reproduces outside the MHC (r = 0.83). Quantifies a one-sixth ankylosing spondylitis signal in seronegative RA across 13 definitions in four health systems and three ancestries (FinnGen, Estonian Biobank, UK Biobank, MVP), backed by the CI-verified open package hlacontent.",
+      "summary_zh": "通过加权非负最小二乘将 1,677 个 FinnGen 终点（519,972 名受试者）的 86 个经典 HLA 等位基因超额频率分解为 7 种锚定疾病谱，构建涵盖 442 个诊断编码、636 条信号的图谱（如疱疹样皮炎含 0.95 乳糜泻等效比例），与国家登记库高度一致（r = 0.93）并在非 MHC 全基因组独立复现（r = 0.83）。跨四大医疗体系与三大人群（FinnGen、爱沙尼亚生物样本库、UK Biobank、MVP）全部 13 种定义一致量化血清阴性类风湿关节炎中约 1/6 的强直性脊柱炎信号，并附 CI 自动验证的开源工具包 hlacontent。",
+      "metrics": [
+        "1,677 endpoints · 519,972 FinnGen",
+        "636 signals in 442 codes",
+        "r = 0.93 registers · r = 0.83 non-MHC",
+        "4 biobanks · 3 ancestries"
+      ],
+      "metrics_zh": [
+        "1,677 终点 · 519,972 人",
+        "442 个编码 · 636 条信号",
+        "登记库 r = 0.93 · 非 MHC r = 0.83",
+        "4 大生物样本库 · 3 大人群"
+      ],
+      "badges": [
+        "Research Square Preprint",
+        "CC BY 4.0",
+        "CI Verified"
+      ],
+      "badges_zh": [
+        "Research Square 预印本",
+        "CC BY 4.0",
+        "CI 自动验证"
+      ],
+      "links": {
+        "preprint": "https://doi.org/10.21203/rs.3.rs-11712209/v1",
+        "repo": "https://github.com/zxu69461-creator/genetic-content-of-diagnostic-codes"
+      },
+      "figure": {
+        "src": "./assets/figures/hla_codes_F1.jpg",
+        "label": "Research Square 10.21203/rs.3.rs-11712209/v1 · Figure 1",
+        "label_zh": "Research Square 10.21203/rs.3.rs-11712209/v1 · 图 1",
+        "title": "The HLA profile of a diagnostic code is a weighted sum of disease profiles",
+        "title_zh": "临床诊断编码的 HLA 频率谱可分解为多种锚定疾病谱的加权和",
+        "caption": "Weighted non-negative least squares decomposition of 86 classical HLA alleles across 1,677 FinnGen endpoints (n = 519,972) into seven anchor disease profiles: reconstructing seronegative RA (r = 0.91) as 0.27 seropositive RA + 0.17 ankylosing spondylitis + 0.04 coeliac disease, and mapping 636 phenome-wide signals across 16 ICD-10 chapters.",
+        "caption_zh": "基于加权非负最小二乘将 1,677 个 FinnGen 终点（519,972 名受试者）的 86 个经典 HLA 等位基因频率分解为 7 种锚定疾病谱：以 r = 0.91 精准重构血清阴性类风湿关节炎（0.27 血清阳性 RA + 0.17 强直性脊柱炎 + 0.04 乳糜泻），并在 16 个 ICD-10 章节中绘出 636 条全表型组信号。",
+        "doi_url": "https://doi.org/10.21203/rs.3.rs-11712209/v1"
+      },
+      "bibtex": "@article{xu2026hlacontent,\n  author = {Xu, Zhida and Cheng, Junhua and Chen, Xiaping and Luo, Jie and Guo, Xingrong and Zhu, Xiaohu},\n  title = {Summary HLA allele frequencies reveal the hidden disease composition of diagnostic codes across four biobanks},\n  journal = {Research Square},\n  year = {2026},\n  month = {dec},\n  doi = {10.21203/rs.3.rs-11712209/v1},\n  url = {https://www.researchsquare.com/article/rs-11712209/v1}\n}"
     },
     {
       "id": "aging-blood-chromatin-selection",
@@ -393,50 +448,6 @@
         "repo": "https://github.com/zxu69461-creator/ra-synovial-stroma-genetics"
       },
       "bibtex": "@misc{xu2026rasynovialstroma,\n  author = {Xu, Zhida and Cheng, Junhua and Chen, Xiaping and Luo, Jie and Guo, Xingrong and Zhu, Xiaohu},\n  title = {The synovial stroma carries little of the polygenic risk of rheumatoid arthritis: code and result tables},\n  year = {2026},\n  url = {https://github.com/zxu69461-creator/ra-synovial-stroma-genetics}\n}"
-    },
-    {
-      "id": "genetic-content-of-diagnostic-codes",
-      "title": "Measuring the genetic content of diagnostic codes",
-      "title_zh": "临床诊断编码的遗传成分量化",
-      "subtitle": "Quantifying an ankylosing spondylitis-related HLA-B*27:05 signal in seronegative rheumatoid arthritis",
-      "subtitle_zh": "定量解析血清阴性类风湿关节炎中与强直性脊柱炎相关的 HLA-B*27:05 信号",
-      "category": "genomics",
-      "category_label": "Genomics & Disease Genetics",
-      "category_label_zh": "基因组学与疾病遗传",
-      "kind": "CI-Verified Reproducible Archive",
-      "kind_zh": "CI 自动化验证可复现归档",
-      "date": "2026-10",
-      "date_display": "Oct 2026",
-      "date_display_zh": "2026年10月",
-      "authors": "Xu Z†, Cheng J†, Chen X, Luo J, Guo X*, Zhu X*",
-      "summary": "Self-contained, offline-reproducible analytical archive with SHA-256 file manifests and automated GitHub Actions verification measuring diagnostic-code genetic content across a 1,677-endpoint FinnGen HLA-B*27:05 atlas and UK Biobank fixed-panel regressions, including 22-locus and expanded-MHC 21-locus AS-equivalent estimates, conditional null simulations, and 43 machine-readable supplementary tables.",
-      "summary_zh": "配备 SHA-256 文件校验清单与 GitHub Actions 自动验证的自包含离线可复现分析归档，基于 1,677 个 FinnGen 疾病终点的 HLA-B*27:05 图谱及 UK Biobank 固定位点回归框架，量化临床诊断编码的遗传成分，包含 22 位点与扩展 MHC 21 位点强直性脊柱炎等效比例估计、条件零假设模拟及 43 份机读补充结果表。",
-      "metrics": [
-        "1,677 FinnGen endpoints",
-        "43 supplementary tables",
-        "SHA-256 verified",
-        "GitHub Actions CI"
-      ],
-      "metrics_zh": [
-        "1,677 个 FinnGen 终点",
-        "43 份机读补充表",
-        "SHA-256 完整性校验",
-        "GitHub Actions CI 验证"
-      ],
-      "badges": [
-        "CI Verified",
-        "Offline Reproducible",
-        "MIT License"
-      ],
-      "badges_zh": [
-        "CI 自动验证",
-        "离线可复现",
-        "MIT 协议"
-      ],
-      "links": {
-        "repo": "https://github.com/zxu69461-creator/genetic-content-of-diagnostic-codes"
-      },
-      "bibtex": "@misc{xu2026diagnosticcodes,\n  author = {Xu, Zhida and Cheng, Junhua and Chen, Xiaping and Luo, Jie and Guo, Xingrong and Zhu, Xiaohu},\n  title = {Measuring the genetic content of diagnostic codes: an ankylosing spondylitis-related signal in seronegative rheumatoid arthritis},\n  year = {2026},\n  url = {https://github.com/zxu69461-creator/genetic-content-of-diagnostic-codes}\n}"
     },
     {
       "id": "drug-label-attributable-fractions",

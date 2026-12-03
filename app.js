@@ -31,6 +31,13 @@
       'hero.lead': 'I develop open-source computational pipelines, interactive atlases, and statistical benchmarks across somatic selection in human aging, genome-wide functional evidence calibration, biobank genetics, and randomized clinical trial safety.',
       'hero.btn.atlas': 'Variant–Trait Claim Atlas ↗',
       'hero.btn.cv': 'CV (PDF) ↗',
+      'latest.badge': 'New Preprint · Research Square',
+      'latest.date': 'Dec 3, 2026 · CC BY 4.0',
+      'latest.title': 'Summary HLA allele frequencies reveal the hidden disease composition of diagnostic codes across four biobanks',
+      'latest.summary': 'Decomposing 86 classical HLA alleles across 1,677 FinnGen endpoints (519,972 participants) recovers 636 signals in 442 codes (r = 0.93 registers; r = 0.83 non-MHC) and quantifies a 1/6 ankylosing spondylitis signal in seronegative RA across four biobanks.',
+      'latest.link.doi': 'Read Preprint (DOI) ↗',
+      'latest.link.code': 'Code & Atlas ↗',
+      'latest.link.fig': 'Inspect Fig. 1 ⤢',
       'meta.email': 'Email',
       'aside.aria': 'Verified public research footprint',
       'motif.title': 'GENOME-WIDE & TRIAL EVIDENCE CALIBRATION',
@@ -41,7 +48,7 @@
       'aside.heading': 'Verified Public Footprint',
       'aside.audit': 'Public-Only Audit',
       'stat.repos': 'Public MIT Repositories',
-      'stat.preprints': 'Live medRxiv Preprints',
+      'stat.preprints': 'Live Public Preprints',
       'stat.claims': 'Calibrated Variant Claims',
       'stat.labels': 'FDA Label Reactions Modelled',
       'research.kicker': 'Research Agenda',
@@ -68,20 +75,20 @@
       'link.github_repo': 'GitHub Repository ↗',
       'btn.copy': 'Copy',
       'btn.copied': 'Copied',
-      'figures.kicker': 'Visual Evidence · Live medRxiv Preprints',
+      'figures.kicker': 'Visual Evidence · 4 Live Preprints',
       'figures.title': 'Selected Figures from Public Preprints',
-      'figures.intro': 'Key analytical figures drawn directly from live October 2026 medRxiv preprints. Click any figure to inspect full-resolution panel labels and statistics.',
+      'figures.intro': 'One core analytical figure from each of the four live public preprints (Research Square & medRxiv). Click any figure to inspect full-resolution panel labels and statistics.',
       'figures.zoom': 'Zoom ⤢',
       'figures.fullres': 'Full Resolution ⤢',
       'figures.doi': 'Preprint DOI ↗',
-      'fig1.pill': 'medRxiv · Fig. 1',
-      'fig1.scale': '>900k GWAS · 210 RCTs',
-      'fig1.title': 'Multi-layer musculoskeletal fibrosis study design',
-      'fig1.desc': 'Anatomical disorder sites, cross-biobank GWAS scale, palmar-fascia single-cell UMAP, and randomized incretin-trial safety integration.',
-      'fig2.pill': 'medRxiv · Fig. 2',
-      'fig2.scale': 'Genomic SEM · 103 Loci',
-      'fig2.title': 'Two heritable axes & mirrored genome-wide architecture',
-      'fig2.desc': 'Disease-level genetic correlations (r<sub>g</sub>), common-factor Genomic SEM loadings, and mirrored Manhattan peaks separating tenosynovial and fibro-capsular risk.',
+      'fig1.pill': 'Research Square · Fig. 1',
+      'fig1.scale': '1,677 Codes · 4 Biobanks',
+      'fig1.title': 'HLA decomposition of biobank diagnostic codes',
+      'fig1.desc': 'Decomposing 86 classical HLA alleles into seven anchor diseases (r = 0.91 fit; 636 signals across 442 codes in 16 ICD-10 chapters).',
+      'fig2.pill': 'medRxiv · Fig. 1',
+      'fig2.scale': '>900k GWAS · 210 RCTs',
+      'fig2.title': 'Multi-layer musculoskeletal fibrosis study design',
+      'fig2.desc': 'Anatomical disorder sites, cross-biobank GWAS scale, palmar-fascia single-cell UMAP, and randomized incretin-trial safety integration.',
       'fig3.pill': 'medRxiv · Fig. 3',
       'fig3.scale': '881 RCTs · ~1.75M Patients',
       'fig3.title': 'Positive-control calibration in 881 randomized trials',
@@ -92,7 +99,7 @@
       'fig4.desc': 'Log predictive score gains across 9 comparators, 90% interval coverage, and agreement with external statin individual-participant estimates.',
       'works.kicker': 'Verified Public Catalog',
       'works.title': 'Public Preprints & Repositories',
-      'works.intro': 'Filter all 10 verified public works (9 GitHub repositories, 3 Zenodo archival DOIs, and 3 live medRxiv preprints).',
+      'works.intro': 'Filter all 10 verified public works (9 GitHub repositories, 3 Zenodo archival DOIs, and 4 live preprints across Research Square & medRxiv).',
       'works.tablist_aria': 'Filter public works by research area',
       'filter.all': 'All',
       'filter.software': 'Software & Open Atlases',
@@ -104,6 +111,7 @@
       'works.load_error': 'Unable to load ./data/public_works.json. Serve this directory over HTTP (e.g., python3 -m http.server) or visit https://github.com/zxu69461-creator directly.',
       'work.link.web_tool': 'Live Web Tool ↗',
       'work.link.preprint': 'medRxiv Preprint (DOI) ↗',
+      'work.link.preprint_rs': 'Research Square Preprint (DOI) ↗',
       'work.link.repo': 'GitHub Repository ↗',
       'work.link.zenodo': 'Zenodo Archive ↗',
       'work.btn.figure': 'View Figure ⤢',
@@ -144,11 +152,12 @@
       'contact.email_label': 'Academic Email',
       'contact.email_note': 'School of Biomedical Engineering, Hubei University of Medicine',
       'lightbox.close_aria': 'Close figure preview',
-      'lightbox.open_doi': 'Open medRxiv Preprint ↗',
-      'lightbox.default_label': 'Published medRxiv Figure',
+      'lightbox.open_doi': 'Open Preprint (DOI) ↗',
+      'lightbox.default_label': 'Published Preprint Figure',
       'footer.copy': '© 2026 Zhida Xu · Verified public works only · Zero cookies or analytics.',
       'footer.cv': 'CV (PDF)',
-      'footer.atlas': 'Variant–Trait Claim Atlas'
+      'footer.atlas': 'Variant–Trait Claim Atlas',
+      'footer.vault': 'Vault'
     },
     zh: {
       'page.title': '徐志达（Zhida Xu）— 计算基因组学与临床试验循证研究',
@@ -173,6 +182,13 @@
       'hero.lead': '我专注于开发开源计算流程、交互式证据图谱与统计学基准模型，围绕人类衰老中的体细胞选择、全基因组功能证据校准、大型生物样本库遗传学及随机对照临床试验安全性开展可复现定量研究。',
       'hero.btn.atlas': '变异–性状证据图谱 ↗',
       'hero.btn.cv': '学术简历 (PDF) ↗',
+      'latest.badge': '最新上线预印本 · Research Square',
+      'latest.date': '2026年12月3日 · CC BY 4.0',
+      'latest.title': '汇总 HLA 等位基因频率揭示四大生物样本库临床诊断编码的隐藏疾病构成',
+      'latest.summary': '基于 1,677 个 FinnGen 终点（519,972 人）的 86 个经典 HLA 等位基因加权非负最小二乘分解，构建涵盖 442 个编码、636 条信号的图谱（与国家登记库 r = 0.93、非 MHC 全基因组 r = 0.83），跨四大生物样本库与三大人群揭示血清阴性 RA 中约 1/6 的强直性脊柱炎信号。',
+      'latest.link.doi': '查看预印本 (DOI) ↗',
+      'latest.link.code': '代码与图谱 ↗',
+      'latest.link.fig': '查看图 1 ⤢',
       'meta.email': '学术邮箱',
       'aside.aria': '已核验公开研究成果概览',
       'motif.title': '全基因组与临床试验证据校准',
@@ -183,7 +199,7 @@
       'aside.heading': '已核验公开研究成果',
       'aside.audit': '仅公开内容审计',
       'stat.repos': '公开 MIT 开源代码库',
-      'stat.preprints': '已上线 medRxiv 预印本',
+      'stat.preprints': '已上线公开预印本',
       'stat.claims': '已校准变异–性状主张',
       'stat.labels': '已建模 FDA 药品不良反应',
       'research.kicker': '研究布局',
@@ -210,20 +226,20 @@
       'link.github_repo': 'GitHub 仓库 ↗',
       'btn.copy': '复制',
       'btn.copied': '已复制',
-      'figures.kicker': '可视化证据 · 已上线 medRxiv 预印本',
+      'figures.kicker': '可视化证据 · 4 篇已上线公开预印本',
       'figures.title': '公开预印本代表性图表',
-      'figures.intro': '以下核心分析图表直接取自 2026 年 10 月已上线的 medRxiv 公开预印本。点击任意图表可查看大图细节与统计注释。',
+      'figures.intro': '以下 4 张核心主图分别对应 4 篇已上线公开预印本（Research Square 与 medRxiv）。点击任意图表可查看大图细节与统计注释。',
       'figures.zoom': '放大查看 ⤢',
       'figures.fullres': '查看高清大图 ⤢',
       'figures.doi': '预印本 DOI ↗',
-      'fig1.pill': 'medRxiv · 图 1',
-      'fig1.scale': '>90 万 GWAS · 210 项 RCT',
-      'fig1.title': '手部与肩部软组织纤维化疾病的多层次研究设计',
-      'fig1.desc': '解剖病变部位示意图、跨生物样本库 GWAS 规模、掌腱膜单细胞 UMAP 聚类与肠促胰素受体激动剂随机临床试验安全性整合框架。',
-      'fig2.pill': 'medRxiv · 图 2',
-      'fig2.scale': 'Genomic SEM · 103 个位点',
-      'fig2.title': '两条可遗传轴与镜像全基因组遗传结构',
-      'fig2.desc': '七种疾病间的遗传相关性（r<sub>g</sub>）、共同因子 Genomic SEM 载荷结构，以及区分腱鞘轴与纤维囊轴风险的镜像曼哈顿图峰值。',
+      'fig1.pill': 'Research Square · 图 1',
+      'fig1.scale': '1,677 编码 · 4 大样本库',
+      'fig1.title': '生物样本库临床诊断编码的 HLA 频率分解图谱',
+      'fig1.desc': '将 86 个经典 HLA 等位基因分解为 7 种锚定疾病谱（血清阴性 RA 重构 r = 0.91），并在 16 个 ICD-10 章节中绘出 442 个编码的 636 条隐藏信号。',
+      'fig2.pill': 'medRxiv · 图 1',
+      'fig2.scale': '>90 万 GWAS · 210 项 RCT',
+      'fig2.title': '手部与肩部软组织纤维化疾病的多层次研究设计',
+      'fig2.desc': '解剖病变部位示意图、跨生物样本库 GWAS 规模、掌腱膜单细胞 UMAP 聚类与肠促胰素受体激动剂随机临床试验安全性整合框架。',
       'fig3.pill': 'medRxiv · 图 3',
       'fig3.scale': '881 项 RCT · 约 175 万受试者',
       'fig3.title': '881 项随机对照试验中的阳性对照校准分析',
@@ -234,7 +250,7 @@
       'fig4.desc': '分层模型相对 9 种基线方法的对数预测得分增益、90% 预测区间覆盖率校准，以及与外部他汀类个体受试者数据（IPD）基准的一致性检验。',
       'works.kicker': '已核验公开目录',
       'works.title': '公开预印本与开源代码库',
-      'works.intro': '支持按研究方向与关键词检索全部 10 项已核验公开成果（涵盖 9 个 GitHub 仓库、3 项 Zenodo 永久归档与 3 篇已上线 medRxiv 预印本）。',
+      'works.intro': '支持按研究方向与关键词检索全部 10 项已核验公开成果（涵盖 9 个 GitHub 仓库、3 项 Zenodo 永久归档与 4 篇 Research Square / medRxiv 已上线预印本）。',
       'works.tablist_aria': '按研究领域筛选公开成果',
       'filter.all': '全部',
       'filter.software': '软件与开放图谱',
@@ -246,6 +262,7 @@
       'works.load_error': '无法加载 ./data/public_works.json。请通过 HTTP 服务访问本目录（如 python3 -m http.server），或直接访问 https://github.com/zxu69461-creator。',
       'work.link.web_tool': '在线工具 ↗',
       'work.link.preprint': 'medRxiv 预印本 (DOI) ↗',
+      'work.link.preprint_rs': 'Research Square 预印本 (DOI) ↗',
       'work.link.repo': 'GitHub 仓库 ↗',
       'work.link.zenodo': 'Zenodo 归档 ↗',
       'work.btn.figure': '查看图表 ⤢',
@@ -286,11 +303,12 @@
       'contact.email_label': '学术邮箱',
       'contact.email_note': '湖北医药学院生物医学工程学院',
       'lightbox.close_aria': '关闭图表预览',
-      'lightbox.open_doi': '打开 medRxiv 预印本 ↗',
-      'lightbox.default_label': '已发表 medRxiv 图表',
+      'lightbox.open_doi': '打开预印本 (DOI) ↗',
+      'lightbox.default_label': '已上线预印本图表',
       'footer.copy': '© 2026 徐志达（Zhida Xu）· 仅收录已核验公开成果 · 零 Cookie 与零访客追踪。',
       'footer.cv': '学术简历 (PDF)',
-      'footer.atlas': '变异–性状证据图谱'
+      'footer.atlas': '变异–性状证据图谱',
+      'footer.vault': '🔒 私人库'
     }
   };
 
@@ -496,10 +514,10 @@
   }
 
   function badgeClass(enLabel) {
-    if (enLabel === 'Live Web Tool' || enLabel === 'medRxiv Preprint' || enLabel === 'Somatic Selection') {
+    if (enLabel === 'Live Web Tool' || enLabel === 'medRxiv Preprint' || enLabel === 'Research Square Preprint' || enLabel === 'Somatic Selection') {
       return 'pill pill-live';
     }
-    if (enLabel === 'Zenodo DOI' || enLabel === 'Python CLI' || enLabel === 'Python Package' || enLabel === 'CI Verified') {
+    if (enLabel === 'Zenodo DOI' || enLabel === 'Python CLI' || enLabel === 'Python Package' || enLabel === 'CI Verified' || enLabel === 'CC BY 4.0') {
       return 'pill pill-accent';
     }
     return 'pill pill-neutral';
@@ -555,7 +573,8 @@
       links.appendChild(createExternalLink(lnk.web_tool, t('work.link.web_tool'), 'work-link-primary'));
     }
     if (lnk.preprint) {
-      links.appendChild(createExternalLink(lnk.preprint, t('work.link.preprint'), 'work-link-primary'));
+      var isRS = lnk.preprint.indexOf('10.21203') !== -1 || lnk.preprint.indexOf('researchsquare') !== -1;
+      links.appendChild(createExternalLink(lnk.preprint, t(isRS ? 'work.link.preprint_rs' : 'work.link.preprint'), 'work-link-primary'));
     }
     if (lnk.repo) {
       links.appendChild(createExternalLink(lnk.repo, t('work.link.repo')));
