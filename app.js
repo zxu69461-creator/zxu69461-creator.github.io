@@ -362,7 +362,9 @@
     var textNodes = document.querySelectorAll('[data-i18n]');
     textNodes.forEach(function (el) {
       var key = el.getAttribute('data-i18n');
-      if (key) el.textContent = t(key);
+      if (key && (Object.prototype.hasOwnProperty.call(I18N[state.lang] || {}, key) || Object.prototype.hasOwnProperty.call(I18N.en, key))) {
+        el.textContent = t(key);
+      }
     });
 
     var htmlNodes = document.querySelectorAll('[data-i18n-html]');
@@ -722,7 +724,7 @@
     var container = document.getElementById('works-list');
     if (!container) return;
 
-    fetch('./data/public_works.json')
+    fetch('./data/public_works.json?v=20261203')
       .then(function (resp) {
         if (!resp.ok) {
           throw new Error('HTTP ' + resp.status);

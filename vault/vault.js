@@ -58,11 +58,8 @@
     if (typeof DecompressionStream !== 'function') {
       throw new Error('当前浏览器不支持原生 DecompressionStream，请升级至 Chrome / Safari / Edge / Firefox 最新版。');
     }
-    const ds = new DecompressionStream('gzip');
-    const writer = ds.writable.getWriter();
-    writer.write(bytes);
-    writer.close();
-    return await new Response(ds.readable).text();
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return await new Response(stream).text();
   }
 
   async function deriveKek(password, salt, iterations) {
@@ -408,6 +405,7 @@
   $('viewer-lock-btn').addEventListener('click', lockVault);
   $('viewer-back-btn').addEventListener('click', closeModule);
   $('portal-search').addEventListener('input', renderPortal);
+  $('module-frame').addEventListener('load', () => syncIframeTheme(getTheme()));
 
   if (!tryRestoreSession()) {
     showScreen('lock');
