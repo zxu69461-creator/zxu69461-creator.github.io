@@ -13,6 +13,7 @@
   let CATALOG = null;
   let ACTIVE_SLOT = 'all';
   let ACTIVE_MODULE = null;
+  let PENDING_CHAPTER = null;
   let FAILED_TRIES = 0;
   const MODULE_HTML_CACHE = new Map();
 
@@ -264,11 +265,12 @@
     });
   }
 
-  async function openModule(slug) {
+  async function openModule(slug, opts) {
     if (!CATALOG) return;
     const mod = CATALOG.modules.find((m) => m.slug === slug);
     if (!mod) return;
     ACTIVE_MODULE = mod;
+    PENDING_CHAPTER = (opts && opts.chapter) ? opts.chapter : null;
     if (window.location.hash !== '#' + slug) {
       history.replaceState(null, '', '#' + slug);
     }
@@ -405,7 +407,22 @@
   $('viewer-lock-btn').addEventListener('click', lockVault);
   $('viewer-back-btn').addEventListener('click', closeModule);
   $('portal-search').addEventListener('input', renderPortal);
-  $('module-frame').addEventListener('load', () => syncIframeTheme(getTheme()));
+  $('module-frame').addEventListener('load', () => {
+    syncIframeTheme(getTheme());
+    if (PENDING_CHAPTER) {
+      const ch = PENDING_CHAPTER;
+      PENDING_CHAPTER = null;
+      try {
+        $('module-frame').contentWindow.postMessage({ type: 'zx-goto-chapter', chapter: ch }, '*');
+      } catch (e) {}
+    }
+  });
+  window.addEventListener('message', (ev) => {
+    const msg = ev && ev.data;
+    if (msg && msg.type === 'zx-open-module' && msg.slug && CATALOG) {
+      openModule(msg.slug, { chapter: msg.chapter || null });
+    }
+  });
 
   if (!tryRestoreSession()) {
     showScreen('lock');
