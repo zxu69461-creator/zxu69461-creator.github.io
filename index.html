@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Zhida Xu — Computational Genomics &amp; Clinical Trial Evidence</title>
   <meta name="description" content="Academic homepage of Zhida Xu (School of Biomedical Engineering, Hubei University of Medicine). Open-source tools, atlases, and public preprints in computational genomics, functional evidence calibration, and clinical trial safety.">
   <meta property="og:title" content="Zhida Xu — Computational Genomics &amp; Clinical Trial Evidence">
-  <meta property="og:description" content="Verified public repositories, interactive open atlases, and medRxiv preprints by Zhida Xu.">
+  <meta property="og:description" content="Verified public repositories, interactive open atlases, and Research Square &amp; medRxiv preprints by Zhida Xu.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://zxu69461-creator.github.io/">
   <meta property="og:image" content="https://zxu69461-creator.github.io/assets/og-card.png">
@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=20261203">
+  <link rel="stylesheet" href="./styles.css?v=20261204">
   <script>
     (function () {
       try {
@@ -45,6 +45,7 @@
   </script>
 </head>
 <body>
+  <div id="read-progress" class="read-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
 
   <header class="site-header">
@@ -561,6 +562,8 @@
           <div class="search-wrap">
             <label for="works-search" class="skip-link" data-i18n="works.search_label">Search public works</label>
             <input id="works-search" class="search-input" type="search" placeholder="Filter by keyword, DOI, dataset…" data-i18n-placeholder="works.search_placeholder" autocomplete="off">
+            <kbd class="search-kbd" id="works-search-kbd" aria-hidden="true">/</kbd>
+            <button id="works-search-clear" class="search-clear" type="button" aria-label="Clear search" hidden>&times;</button>
           </div>
         </div>
 
@@ -678,13 +681,18 @@
     <div class="lightbox-backdrop" data-lightbox-close></div>
     <div class="lightbox-dialog">
       <div class="lightbox-header">
-        <div>
+        <div class="lightbox-head-copy">
           <p id="lightbox-label" class="lightbox-label mono"></p>
           <h3 id="lightbox-title" class="lightbox-title"></h3>
         </div>
-        <button id="lightbox-close-btn" class="lightbox-close" type="button" aria-label="Close figure preview" data-i18n-aria="lightbox.close_aria" data-lightbox-close>&times;</button>
+        <div class="lightbox-head-actions">
+          <span id="lightbox-counter" class="lightbox-counter mono" hidden></span>
+          <button id="lightbox-prev" class="lightbox-nav-btn" type="button" aria-label="Previous figure" hidden>&#8249;</button>
+          <button id="lightbox-next" class="lightbox-nav-btn" type="button" aria-label="Next figure" hidden>&#8250;</button>
+          <button id="lightbox-close-btn" class="lightbox-close" type="button" aria-label="Close figure preview" data-i18n-aria="lightbox.close_aria" data-lightbox-close>&times;</button>
+        </div>
       </div>
-      <div class="lightbox-stage">
+      <div class="lightbox-stage" id="lightbox-stage">
         <img id="lightbox-img" src="" alt="">
       </div>
       <div class="lightbox-footer">
@@ -707,6 +715,11 @@
     </div>
   </footer>
 
-  <script src="./app.js?v=20261203" defer></script>
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+  <div id="site-toast" class="site-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./app.js?v=20261204" defer></script>
 </body>
 </html>
