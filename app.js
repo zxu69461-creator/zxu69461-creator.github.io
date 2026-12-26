@@ -77,9 +77,9 @@
       'btn.copied': 'Copied',
       'toast.copied': 'Copied to clipboard',
       'top.aria': 'Back to top',
-      'figures.kicker': 'Visual Evidence · 4 Live Preprints',
+      'figures.kicker': 'Visual Evidence · 5 Live Preprints',
       'figures.title': 'Selected Figures from Public Preprints',
-      'figures.intro': 'One core analytical figure from each of the four live public preprints (Research Square & medRxiv). Click any figure to inspect full-resolution panel labels and statistics.',
+      'figures.intro': 'Four featured analytical figures from the five live public preprints (Research Square & medRxiv). Click any figure to inspect full-resolution panel labels and statistics.',
       'figures.zoom': 'Zoom ⤢',
       'figures.fullres': 'Full Resolution ⤢',
       'figures.doi': 'Preprint DOI ↗',
@@ -101,7 +101,7 @@
       'fig4.desc': 'Log predictive score gains across 9 comparators, 90% interval coverage, and agreement with external statin individual-participant estimates.',
       'works.kicker': 'Verified Public Catalog',
       'works.title': 'Public Preprints & Repositories',
-      'works.intro': 'Filter all 10 verified public works (9 GitHub repositories, 3 Zenodo archival DOIs, and 4 live preprints across Research Square & medRxiv).',
+      'works.intro': 'Filter all 11 verified public works (9 GitHub repositories, 3 Zenodo archival DOIs, and 5 live preprints across Research Square & medRxiv).',
       'works.tablist_aria': 'Filter public works by research area',
       'filter.all': 'All',
       'filter.software': 'Software & Open Atlases',
@@ -230,9 +230,9 @@
       'btn.copied': '已复制',
       'toast.copied': '已复制到剪贴板',
       'top.aria': '回到顶部',
-      'figures.kicker': '可视化证据 · 4 篇已上线公开预印本',
+      'figures.kicker': '可视化证据 · 5 篇已上线公开预印本',
       'figures.title': '公开预印本代表性图表',
-      'figures.intro': '以下 4 张核心主图分别对应 4 篇已上线公开预印本（Research Square 与 medRxiv）。点击任意图表可查看大图细节与统计注释。',
+      'figures.intro': '以下精选 4 张核心主图，展示已上线的 5 篇公开预印本（Research Square 与 medRxiv）中的代表性结果。点击任意图表可查看大图细节与统计注释。',
       'figures.zoom': '放大查看 ⤢',
       'figures.fullres': '查看高清大图 ⤢',
       'figures.doi': '预印本 DOI ↗',
@@ -254,7 +254,7 @@
       'fig4.desc': '分层模型相对 9 种基线方法的对数预测得分增益、90% 预测区间覆盖率校准，以及与外部他汀类个体受试者数据（IPD）基准的一致性检验。',
       'works.kicker': '已核验公开目录',
       'works.title': '公开预印本与开源代码库',
-      'works.intro': '支持按研究方向与关键词检索全部 10 项已核验公开成果（涵盖 9 个 GitHub 仓库、3 项 Zenodo 永久归档与 4 篇 Research Square / medRxiv 已上线预印本）。',
+      'works.intro': '支持按研究方向与关键词检索全部 11 项已核验公开成果（涵盖 9 个 GitHub 仓库、3 项 Zenodo 永久归档与 5 篇 Research Square / medRxiv 已上线预印本）。',
       'works.tablist_aria': '按研究领域筛选公开成果',
       'filter.all': '全部',
       'filter.software': '软件与开放图谱',
@@ -788,7 +788,7 @@
     var container = document.getElementById('works-list');
     if (!container) return;
 
-    fetch('./data/public_works.json?v=20261203')
+    fetch('./data/public_works.json?v=20261226')
       .then(function (resp) {
         if (!resp.ok) {
           throw new Error('HTTP ' + resp.status);

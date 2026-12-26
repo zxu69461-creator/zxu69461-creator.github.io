@@ -4,7 +4,7 @@
     "email": "xuzhida2026@163.com",
     "orcid": "0009-0003-5277-7161",
     "github": "zxu69461-creator",
-    "last_audited": "2026-12-03",
+    "last_audited": "2026-12-26",
     "policy": "Public-only verified repositories, interactive web tools, Zenodo archives, and live Research Square / medRxiv preprints."
   },
   "works": [
@@ -198,6 +198,48 @@
         "doi_url": "https://doi.org/10.21203/rs.3.rs-11712209/v1"
       },
       "bibtex": "@article{xu2026hlacontent,\n  author = {Xu, Zhida and Cheng, Junhua and Chen, Xiaping and Luo, Jie and Guo, Xingrong and Zhu, Xiaohu},\n  title = {Summary HLA allele frequencies reveal the hidden disease composition of diagnostic codes across four biobanks},\n  journal = {Research Square},\n  year = {2026},\n  month = {dec},\n  doi = {10.21203/rs.3.rs-11712209/v1},\n  url = {https://www.researchsquare.com/article/rs-11712209/v1}\n}"
+    },
+    {
+      "id": "ad-mg-molneuro-rs",
+      "title": "A Population-Wide Shift Along the Disease-Associated Microglia Programme Accompanies Alzheimer's Disease Pathology",
+      "title_zh": "阿尔茨海默病病理伴随着小胶质细胞群体的疾病相关小胶质（DAM）程序整体偏移",
+      "subtitle": "Multi-region single-nucleus RNA-seq, heritability enrichment, and microglial eQTL colocalisation across 508 human donors",
+      "subtitle_zh": "涵盖 508 名人类供体的多脑区单细胞核转录组、遗传力富集与小胶质细胞 eQTL 共定位分析",
+      "category": "genomics",
+      "category_label": "Genomics & Disease Genetics",
+      "category_label_zh": "基因组学与疾病遗传",
+      "kind": "Research Square Preprint",
+      "kind_zh": "Research Square 预印本",
+      "date": "2026-12",
+      "date_display": "Dec 2026",
+      "date_display_zh": "2026年12月",
+      "authors": "Li Y, Xu Z, Zheng D, Yang F, Ma S, Qin Z, Guo X, Yuan Y",
+      "summary": "Analyses 236,002 microglial nuclei from 10 brain regions of 84 donors with replication in 152,459 nuclei from 424 further donors. Shows that DAM programme intensity rises with Alzheimer's disease neuropathological change across every region—with 58% and 52% of the rise driven by a population-wide shift of every major microglial state rather than DAM-cell expansion alone. Enriches AD heritability 3.1- to 3.4-fold in microglia-specific genes across two independent GWAS and colocalises nine AD risk genes with microglial eQTLs (six regulating endocytosis/early endosomal trafficking: BIN1, PICALM, CD2AP, RIN3, RABEP1, and USP6NL).",
+      "summary_zh": "分析来自 84 名供体 10 个脑区的 236,002 个小胶质细胞核，并在另外 424 名供体的 152,459 个细胞核中完成独立复现。结果显示 DAM 程序强度随阿尔茨海默病神经病理改变在所有脑区同步升高，其中 58% 与 52% 源于全部主要小胶质细胞状态的整体偏移而非单纯 DAM 细胞扩增；在两项独立 GWAS 中小胶质特异性基因 AD 遗传力富集 3.1–3.4 倍，并与小胶质 eQTL 共定位出 9 个 AD 风险基因（其中 6 个调控内吞与早期内体运输：BIN1、PICALM、CD2AP、RIN3、RABEP1 与 USP6NL）。",
+      "metrics": [
+        "236,002 + 152,459 nuclei",
+        "84 + 424 donors",
+        "58% / 52% population shift",
+        "9 colocalised AD genes"
+      ],
+      "metrics_zh": [
+        "236,002 + 152,459 个细胞核",
+        "84 + 424 名供体",
+        "58% / 52% 群体整体偏移",
+        "9 个共定位 AD 风险基因"
+      ],
+      "badges": [
+        "Research Square Preprint",
+        "CC BY 4.0"
+      ],
+      "badges_zh": [
+        "Research Square 预印本",
+        "CC BY 4.0"
+      ],
+      "links": {
+        "preprint": "https://doi.org/10.21203/rs.3.rs-11535428/v1"
+      },
+      "bibtex": "@article{li2026admicroglia,\n  author = {Li, Yawei and Xu, Zhida and Zheng, Dan and Yang, Fan and Ma, Shinan and Qin, Zilong and Guo, Xingrong and Yuan, Ye},\n  title = {A Population-Wide Shift Along the Disease-Associated Microglia Programme Accompanies Alzheimer's Disease Pathology},\n  journal = {Research Square},\n  year = {2026},\n  month = {dec},\n  doi = {10.21203/rs.3.rs-11535428/v1},\n  url = {https://www.researchsquare.com/article/rs-11535428/v1}\n}"
     },
     {
       "id": "aging-blood-chromatin-selection",
