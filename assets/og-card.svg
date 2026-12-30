@@ -17,7 +17,7 @@
   <!-- Left editorial typography column -->
   <text x="92" y="122" fill="#0F5C6E" font-family="Menlo, Monaco, monospace" font-size="13.2" font-weight="600" letter-spacing="1.0">SOMATIC SELECTION · COMPUTATIONAL GENOMICS · TRIAL SAFETY</text>
   <text x="90" y="196" fill="#17191C" font-family="Georgia, 'Times New Roman', serif" font-size="64" font-weight="600">Zhida Xu</text>
-  <text x="92" y="242" fill="#4A525D" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="500">M.Sc. / M.Med. Candidate in Biomedical Engineering</text>
+  <text x="92" y="242" fill="#4A525D" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="500">M.S. Candidate in Rehabilitation Therapy Technology</text>
   <text x="92" y="274" fill="#69727E" font-family="Helvetica, Arial, sans-serif" font-size="19">School of Biomedical Engineering · Hubei University of Medicine</text>
 
   <line x1="92" y1="308" x2="628" y2="308" stroke="#E5E1D8" stroke-width="1.5"/>
@@ -29,12 +29,12 @@
   <!-- Key verified public metrics row -->
   <g transform="translate(92, 444)">
     <rect x="0" y="0" width="164" height="68" rx="8" fill="#FAF9F6" stroke="#E5E1D8"/>
-    <text x="14" y="32" fill="#0F5C6E" font-family="Georgia, serif" font-size="26" font-weight="700">9 MIT</text>
+    <text x="14" y="32" fill="#0F5C6E" font-family="Georgia, serif" font-size="26" font-weight="700">10 MIT</text>
     <text x="14" y="54" fill="#4A525D" font-family="Helvetica, Arial, sans-serif" font-size="13">Public Repositories</text>
 
     <rect x="176" y="0" width="178" height="68" rx="8" fill="#FAF9F6" stroke="#E5E1D8"/>
-    <text x="190" y="32" fill="#0F5C6E" font-family="Georgia, serif" font-size="26" font-weight="700">7 DOIs</text>
-    <text x="190" y="54" fill="#4A525D" font-family="Helvetica, Arial, sans-serif" font-size="12.5">4 Preprints · 3 Zenodo</text>
+    <text x="190" y="32" fill="#0F5C6E" font-family="Georgia, serif" font-size="26" font-weight="700">9 DOIs</text>
+    <text x="190" y="54" fill="#4A525D" font-family="Helvetica, Arial, sans-serif" font-size="12.5">6 Preprints · 3 Zenodo</text>
 
     <rect x="366" y="0" width="170" height="68" rx="8" fill="#FAF9F6" stroke="#E5E1D8"/>
     <text x="380" y="32" fill="#9A4E22" font-family="Georgia, serif" font-size="26" font-weight="700">201,720</text>
