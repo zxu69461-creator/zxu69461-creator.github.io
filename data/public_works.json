@@ -4,8 +4,9 @@
     "email": "xuzhida2026@163.com",
     "orcid": "0009-0003-5277-7161",
     "github": "zxu69461-creator",
-    "last_audited": "2026-12-26",
-    "policy": "Public-only verified repositories, interactive web tools, Zenodo archives, and live Research Square / medRxiv preprints."
+    "last_audited": "2026-12-30",
+    "policy": "Public-only verified repositories, interactive web tools, Zenodo archives, and live Research Square / medRxiv / Zenodo preprints.",
+    "linkedin": "https://www.linkedin.com/in/zhida-xu-313652459/"
   },
   "works": [
     {
@@ -143,6 +144,51 @@
         "zenodo": "https://doi.org/10.5281/zenodo.24487218"
       },
       "bibtex": "@software{xu2026depclaims,\n  author = {Xu, Zhida and Cheng, Junhua and Pan, Mengjie and Chen, Xiaping and Luo, Jie and Zhu, Xiaohu and Guo, Xingrong},\n  title = {depclaims: Published cancer cell growth claims calibrated against genome-wide CRISPR and RNAi screens},\n  year = {2026},\n  publisher = {Zenodo},\n  doi = {10.5281/zenodo.24487218},\n  url = {https://github.com/zxu69461-creator/depclaims}\n}"
+    },
+    {
+      "id": "plm-frustration-inverse-scaling",
+      "title": "Evolutionary frustration inverts protein language model scaling via late-layer overwrite",
+      "title_zh": "演化挫败通过末层覆写机制倒置蛋白质语言模型的规模缩放律",
+      "subtitle": "Mechanistic logit-lens and causal residual knockout audit across ProteinGym, Tsuboyama natural vs. de novo domains, Domainome, and calorimetry",
+      "subtitle_zh": "跨 ProteinGym、天然与从头设计蛋白结构域、Domainome 与量热变性数据的蛋白语言模型机理解析与因果干预",
+      "category": "genomics",
+      "category_label": "Genomics & Disease Genetics",
+      "category_label_zh": "基因组学与疾病遗传",
+      "kind": "Zenodo Preprint & Code",
+      "kind_zh": "Zenodo 预印本与代码",
+      "date": "2026-12",
+      "date_display": "Dec 2026",
+      "date_display_zh": "2026年12月",
+      "authors": "Xu Z",
+      "summary": "Scaling evolutionary protein language models (ESM-2 150M–3B) monotonically improves destabilizing mutation detection yet degrades and inverts ranking of thermostabilizing substitutions on natural proteins (AUROC < 0.50), while monotonically improving de novo designed folds lacking evolutionary homologues across 145 natural vs. 89 de novo PDB domains, 346 human domains (Domainome), 216 ProteinGym assays, and 4,385 calorimetry mutations. Logit-lens probing and live causal FFN vs. attention knockouts localize this overwrite to terminal FFN sublayers (L31–36 in ESM-2 3B).",
+      "summary_zh": "扩大演化蛋白质语言模型（ESM-2 150M–3B）规模虽单调提升失稳突变识别，但在天然蛋白上却系统性恶化并倒置热稳定突变的排序（AUROC < 0.50），而在缺乏演化同源序列的从头设计蛋白上仍单调提升。该分化跨越 145 个天然与 89 个从头设计结构域、346 个人类结构域（Domainome）、216 项 ProteinGym 基准及 4,385 例量热变性突变；Logit-lens 探针与活体因果残差敲除将其精确定位于末层 FFN 子层（ESM-2 3B L31–36）。",
+      "metrics": [
+        "216 ProteinGym assays",
+        "234 natural vs de novo domains",
+        "346 Domainome · 4,385 calorimetry",
+        "Live FFN vs attention knockouts"
+      ],
+      "metrics_zh": [
+        "216 项 ProteinGym 基准",
+        "234 个天然/从头设计结构域",
+        "346 个人类域 · 4,385 量热突变",
+        "末层 FFN 与注意力因果敲除"
+      ],
+      "badges": [
+        "Zenodo Preprint",
+        "CC BY 4.0",
+        "MIT License"
+      ],
+      "badges_zh": [
+        "Zenodo 预印本",
+        "CC BY 4.0",
+        "MIT 协议"
+      ],
+      "links": {
+        "preprint": "https://doi.org/10.5281/zenodo.25737502",
+        "repo": "https://github.com/zxu69461-creator/plm-frustration-inverse-scaling"
+      },
+      "bibtex": "@misc{xu2026plmfrustration,\n  author = {Xu, Zhida},\n  title = {Evolutionary frustration inverts protein language model scaling via late-layer overwrite},\n  year = {2026},\n  month = {dec},\n  publisher = {Zenodo},\n  doi = {10.5281/zenodo.25737502},\n  url = {https://zenodo.org/records/25737502}\n}"
     },
     {
       "id": "genetic-content-of-diagnostic-codes",

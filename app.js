@@ -19,6 +19,7 @@
       'nav.figures': 'Figures',
       'nav.works': 'Preprints & Code',
       'nav.methods': 'Methods',
+      'nav.credentials': 'Credentials',
       'nav.contact': 'Contact',
       'theme.dark': 'Dark',
       'theme.light': 'Light',
@@ -101,7 +102,7 @@
       'fig4.desc': 'Log predictive score gains across 9 comparators, 90% interval coverage, and agreement with external statin individual-participant estimates.',
       'works.kicker': 'Verified Public Catalog',
       'works.title': 'Public Preprints & Repositories',
-      'works.intro': 'Filter all 11 verified public works (9 GitHub repositories, 3 Zenodo archival DOIs, and 5 live preprints across Research Square & medRxiv).',
+      'works.intro': 'Filter all 12 verified public works (10 GitHub repositories, 4 Zenodo archival DOIs, and 6 live preprints across Research Square, medRxiv & Zenodo).',
       'works.tablist_aria': 'Filter public works by research area',
       'filter.all': 'All',
       'filter.software': 'Software & Open Atlases',
@@ -114,6 +115,7 @@
       'work.link.web_tool': 'Live Web Tool ↗',
       'work.link.preprint': 'medRxiv Preprint (DOI) ↗',
       'work.link.preprint_rs': 'Research Square Preprint (DOI) ↗',
+      'work.link.preprint_zenodo': 'Zenodo Preprint (DOI) ↗',
       'work.link.repo': 'GitHub Repository ↗',
       'work.link.zenodo': 'Zenodo Archive ↗',
       'work.btn.figure': 'View Figure ⤢',
@@ -151,6 +153,23 @@
       'contact.intro': 'Open to scientific dialogue on variant-claim calibration, knockout RNA-seq confounding, biobank genetics, clinical trial safety modelling, and prospective international doctoral research.',
       'contact.github_note': 'Public repositories, issue trackers, and open-source tools',
       'contact.orcid_note': 'Persistent researcher identifier (Zhi-da Xu)',
+      'contact.linkedin_note': 'Academic profile, education, and professional updates',
+      'cred.kicker': 'Training & Verification',
+      'cred.title': 'Selected Verified Credentials',
+      'cred.intro': 'Selected independently verifiable machine learning, AI governance, and healthcare AI credentials completed alongside graduate research.',
+      'cred.verify': 'Verify Credential ↗',
+      'cred1.title': 'Introduction to Machine Learning',
+      'cred1.issuer': 'LMU Munich / Munich Center for Machine Learning (MCML) & AI Campus',
+      'cred2.title': 'Gemini Certified University Student',
+      'cred2.issuer': 'Google for Education (Accredible ID: 205513821, valid 3 years)',
+      'cred3.title': 'AI Academy: Foundational Knowledge in Healthcare AI',
+      'cred3.issuer': 'Stanford University School of Medicine (Continuing Medical Education)',
+      'cred4.title': 'AI, Justice, and the Rule of Law',
+      'cred4.issuer': 'University of Oxford (Saïd Business School, Blavatnik School, Faculty of Law) & UNESCO',
+      'cred5.title': 'Introduction to AI Safety',
+      'cred5.issuer': 'Center for AI Safety (all three technical modules completed at 100%)',
+      'cred6.title': 'Elements of AI: Introduction to AI',
+      'cred6.issuer': 'University of Helsinki & MinnaLearn (plus HPI Data Quality & CS Essentials, 100%)',
       'contact.email_label': 'Academic Email',
       'contact.email_note': 'School of Biomedical Engineering, Hubei University of Medicine',
       'lightbox.close_aria': 'Close figure preview',
@@ -172,6 +191,7 @@
       'nav.figures': '代表性图表',
       'nav.works': '预印本与代码',
       'nav.methods': '方法栈',
+      'nav.credentials': '资质认证',
       'nav.contact': '联系方式',
       'theme.dark': '深色',
       'theme.light': '浅色',
@@ -254,7 +274,7 @@
       'fig4.desc': '分层模型相对 9 种基线方法的对数预测得分增益、90% 预测区间覆盖率校准，以及与外部他汀类个体受试者数据（IPD）基准的一致性检验。',
       'works.kicker': '已核验公开目录',
       'works.title': '公开预印本与开源代码库',
-      'works.intro': '支持按研究方向与关键词检索全部 11 项已核验公开成果（涵盖 9 个 GitHub 仓库、3 项 Zenodo 永久归档与 5 篇 Research Square / medRxiv 已上线预印本）。',
+      'works.intro': '支持按研究方向与关键词检索全部 12 项已核验公开成果（涵盖 10 个 GitHub 仓库、4 项 Zenodo 永久归档与 6 篇 Research Square / medRxiv / Zenodo 已上线预印本）。',
       'works.tablist_aria': '按研究领域筛选公开成果',
       'filter.all': '全部',
       'filter.software': '软件与开放图谱',
@@ -267,6 +287,7 @@
       'work.link.web_tool': '在线工具 ↗',
       'work.link.preprint': 'medRxiv 预印本 (DOI) ↗',
       'work.link.preprint_rs': 'Research Square 预印本 (DOI) ↗',
+      'work.link.preprint_zenodo': 'Zenodo 预印本 (DOI) ↗',
       'work.link.repo': 'GitHub 仓库 ↗',
       'work.link.zenodo': 'Zenodo 归档 ↗',
       'work.btn.figure': '查看图表 ⤢',
@@ -304,6 +325,23 @@
       'contact.intro': '欢迎就遗传变异证据校准、敲除小鼠 RNA-seq 混杂控制、生物样本库遗传学、临床试验安全性建模及海外博士研究机会开展学术交流。',
       'contact.github_note': '公开代码仓库、问题追踪与开源计算工具',
       'contact.orcid_note': '永久学术研究者标识符（Zhi-da Xu）',
+      'contact.linkedin_note': '学术履历、教育背景与专业联络主页',
+      'cred.kicker': '专业训练与可核验资质',
+      'cred.title': '核心可核验认证与微学位',
+      'cred.intro': '以下精选部分在研究生阶段完成的机器学习、医疗 AI 与 AI 安全治理官方认证，均支持公开在线验真。',
+      'cred.verify': '在线核验证书 ↗',
+      'cred1.title': '机器学习导论微学位（Micro-Degree）',
+      'cred1.issuer': '慕尼黑大学（LMU Munich）/ MCML 机器学习中心与 AI Campus（98.94%）',
+      'cred2.title': 'Gemini 大学生 AI 能力认证',
+      'cred2.issuer': 'Google for Education（Accredible 编号 205513821，3 年有效）',
+      'cred3.title': '医疗人工智能基础认证（Healthcare AI）',
+      'cred3.issuer': '斯坦福大学医学院（Stanford Medicine CME 继续医学教育）',
+      'cred4.title': '人工智能、司法与法治',
+      'cred4.issuer': '牛津大学（赛德商学院 / 布拉瓦尼克政府学院 / 法学院）与联合国教科文组织',
+      'cred5.title': '人工智能安全导论（Introduction to AI Safety）',
+      'cred5.issuer': 'AI 安全中心（CAIS，全部三个技术模块满分 100%）',
+      'cred6.title': 'Elements of AI：人工智能基础（2 ECTS）',
+      'cred6.issuer': '赫尔辛基大学 & MinnaLearn（另附德国 HPI 数据治理与计算机基础满分认证）',
       'contact.email_label': '学术邮箱',
       'contact.email_note': '湖北医药学院生物医学工程学院',
       'lightbox.close_aria': '关闭图表预览',
@@ -538,7 +576,7 @@
   }
 
   function badgeClass(enLabel) {
-    if (enLabel === 'Live Web Tool' || enLabel === 'medRxiv Preprint' || enLabel === 'Research Square Preprint' || enLabel === 'Somatic Selection') {
+    if (enLabel === 'Live Web Tool' || enLabel === 'medRxiv Preprint' || enLabel === 'Research Square Preprint' || enLabel === 'Zenodo Preprint' || enLabel === 'Somatic Selection') {
       return 'pill pill-live';
     }
     if (enLabel === 'Zenodo DOI' || enLabel === 'Python CLI' || enLabel === 'Python Package' || enLabel === 'CI Verified' || enLabel === 'CC BY 4.0') {
@@ -598,7 +636,9 @@
     }
     if (lnk.preprint) {
       var isRS = lnk.preprint.indexOf('10.21203') !== -1 || lnk.preprint.indexOf('researchsquare') !== -1;
-      links.appendChild(createExternalLink(lnk.preprint, t(isRS ? 'work.link.preprint_rs' : 'work.link.preprint'), 'work-link-primary'));
+      var isZenodoPre = lnk.preprint.indexOf('10.5281/zenodo') !== -1 || lnk.preprint.indexOf('zenodo.org') !== -1;
+      var preKey = isRS ? 'work.link.preprint_rs' : (isZenodoPre ? 'work.link.preprint_zenodo' : 'work.link.preprint');
+      links.appendChild(createExternalLink(lnk.preprint, t(preKey), 'work-link-primary'));
     }
     if (lnk.repo) {
       links.appendChild(createExternalLink(lnk.repo, t('work.link.repo')));
