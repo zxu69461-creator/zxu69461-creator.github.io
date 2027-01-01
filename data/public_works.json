@@ -185,6 +185,7 @@
         "MIT 协议"
       ],
       "links": {
+        "web_tool": "https://zxu69461-creator.github.io/plm-frustration-explorer/",
         "preprint": "https://doi.org/10.5281/zenodo.25737502",
         "repo": "https://github.com/zxu69461-creator/plm-frustration-inverse-scaling"
       },

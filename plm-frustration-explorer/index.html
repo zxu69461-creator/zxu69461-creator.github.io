@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>PLM Frustration &amp; Inverse Scaling Explorer — Zhida Xu</title>
+  <meta name="description" content="Interactive scientific explorer for Evolutionary Frustration and Protein Language Model Inverse Scaling (234 protein domains, 207,765 mutations, layer trajectories, ProteinGym dual-assay benchmarks, and causal ablations).">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('zx-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+        var params = new URLSearchParams(window.location.search);
+        var urlLang = params.get('lang');
+        var savedLang = urlLang === 'zh' || urlLang === 'en' ? urlLang : localStorage.getItem('zx-lang');
+        if (savedLang === 'zh') {
+          document.documentElement.lang = 'zh-CN';
+          document.documentElement.setAttribute('data-lang', 'zh');
+        } else {
+          document.documentElement.lang = 'en';
+          document.documentElement.setAttribute('data-lang', 'en');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-subtle: #f3f1ec;
+      --ink: #17191c;
+      --ink-muted: #59606b;
+      --border: #e3dfd7;
+      --accent: #1d5b79;
+      --accent-soft: rgba(29, 91, 121, 0.10);
+      --nat: #c2410c;
+      --dn: #0f766e;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+    [data-theme="dark"] {
+      --bg: #101318;
+      --surface: #171b22;
+      --surface-subtle: #1f2530;
+      --ink: #f1f3f6;
+      --ink-muted: #9aa4b2;
+      --border: #2a313e;
+      --accent: #56b4d3;
+      --accent-soft: rgba(86, 180, 211, 0.14);
+      --nat: #fb923c;
+      --dn: #2dd4bf;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .mono { font-family: var(--font-mono); }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
+
+    /* Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; padding: 0.8rem 0; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 0.65rem; font-weight: 600; color: var(--ink); }
+    .brand:hover { text-decoration: none; }
+    .brand-sep { color: var(--ink-muted); font-weight: 400; }
+    .topbar-actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.42rem 0.78rem; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--ink); font-size: 0.82rem; font-weight: 500; cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .btn:hover { border-color: var(--accent); text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    [data-theme="dark"] .btn-primary { color: #0b1116; }
+
+    /* Hero */
+    .hero { padding: 2.2rem 0 1.5rem; border-bottom: 1px solid var(--border); }
+    .kicker {
+      font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--accent); margin: 0 0 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif); font-weight: 600;
+      font-size: clamp(1.85rem, 3.6vw, 2.55rem); line-height: 1.15;
+      margin: 0 0 0.75rem; letter-spacing: -0.015em;
+    }
+    .lead { max-width: 78ch; color: var(--ink-muted); margin: 0 0 1.25rem; font-size: 0.96rem; }
+    .stat-strip {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.85rem;
+    }
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 0.85rem 1rem; box-shadow: var(--shadow-sm);
+    }
+    .stat-val { font-family: var(--font-mono); font-size: 1.25rem; font-weight: 600; }
+    .stat-lbl { font-size: 0.78rem; color: var(--ink-muted); margin-top: 0.15rem; }
+
+    /* Tabs */
+    .tabs {
+      display: flex; gap: 0.5rem; padding: 1.2rem 0 0.8rem;
+      border-bottom: 1px solid var(--border); flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 0.5rem 0.95rem; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--ink-muted); font-size: 0.86rem; font-weight: 500; cursor: pointer;
+    }
+    .tab-btn.is-active {
+      background: var(--accent); border-color: var(--accent); color: #fff;
+    }
+    [data-theme="dark"] .tab-btn.is-active { color: #0b1116; }
+
+    .panel { display: none; padding: 1.4rem 0 2.5rem; }
+    .panel.is-active { display: block; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 1.2rem 1.3rem;
+      box-shadow: var(--shadow-sm); margin-bottom: 1.15rem;
+    }
+    .card-head {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;
+    }
+    .card-title { font-family: var(--font-serif); font-size: 1.28rem; font-weight: 600; margin: 0 0 0.25rem; }
+    .card-sub { font-size: 0.84rem; color: var(--ink-muted); margin: 0; max-width: 72ch; }
+
+    /* Controls */
+    .controls { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; margin-bottom: 1rem; }
+    .control-group { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.82rem; color: var(--ink-muted); }
+    select, input[type="search"] {
+      padding: 0.42rem 0.68rem; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--ink); font-family: var(--font-sans); font-size: 0.84rem;
+    }
+    input[type="search"] { min-width: 210px; }
+
+    .legend { display: flex; gap: 1.1rem; flex-wrap: wrap; font-size: 0.82rem; align-items: center; }
+    .legend-item { display: inline-flex; align-items: center; gap: 0.4rem; }
+    .swatch { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+    /* SVG chart container */
+    .chart-wrap { position: relative; width: 100%; overflow-x: auto; }
+    svg.viz { width: 100%; height: auto; display: block; }
+    .tooltip-bar {
+      margin-top: 0.7rem; padding: 0.65rem 0.85rem;
+      background: var(--surface-subtle); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.8rem;
+      display: flex; flex-wrap: wrap; gap: 0.9rem; align-items: center;
+    }
+
+    /* Two-column domain view */
+    .split-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 1.15rem; align-items: start; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th, td { padding: 0.52rem 0.7rem; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th {
+      background: var(--surface-subtle); font-weight: 600; color: var(--ink-muted);
+      cursor: pointer; user-select: none; position: sticky; top: 0;
+    }
+    th:hover { color: var(--ink); }
+    tbody tr:hover { background: var(--accent-soft); cursor: pointer; }
+    tbody tr.is-selected { background: var(--accent-soft); outline: 1px solid var(--accent); }
+    .badge {
+      display: inline-block; padding: 0.12rem 0.48rem; border-radius: 999px;
+      font-size: 0.73rem; font-weight: 600; font-family: var(--font-mono);
+    }
+    .badge-nat { background: color-mix(in srgb, var(--nat) 16%, transparent); color: var(--nat); }
+    .badge-dn { background: color-mix(in srgb, var(--dn) 16%, transparent); color: var(--dn); }
+    .pos { color: var(--dn); font-weight: 600; }
+    .neg { color: var(--nat); font-weight: 600; }
+
+    .footer {
+      border-top: 1px solid var(--border); padding: 1.4rem 0 2.4rem;
+      font-size: 0.82rem; color: var(--ink-muted);
+      display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    }
+
+    @media (max-width: 860px) {
+      .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .split-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/favicon.svg" alt="" width="24" height="24">
+        <span data-i18n="brand.home">Zhida Xu</span>
+        <span class="brand-sep">/</span>
+        <span data-i18n="brand.app">PLM Frustration Explorer</span>
+      </a>
+      <div class="topbar-actions">
+        <a class="btn" href="https://doi.org/10.5281/zenodo.25737502" target="_blank" rel="noopener noreferrer">Zenodo DOI &#8599;</a>
+        <a class="btn" href="https://github.com/zxu69461-creator/plm-frustration-inverse-scaling" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+        <button id="lang-btn" class="btn" type="button">中文</button>
+        <button id="theme-btn" class="btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="kicker" data-i18n="hero.kicker">Interactive Open Data Atlas &middot; Zenodo 10.5281/zenodo.25737502</p>
+      <h1 data-i18n="hero.title">Evolutionary Frustration &amp; Protein Language Model Inverse Scaling</h1>
+      <p class="lead" data-i18n="hero.lead">
+        Explore verified, publicly archived benchmark tables comparing natural and <em>de novo</em> protein domains across ESM-2 (8M–15B), ESMC (300M–6B), ProteinMPNN, layer-by-layer probes, ProteinGym dual-assay activity-preserving mutations, and cross-architecture causal FFN vs. attention ablations.
+      </p>
+      <div class="stat-strip">
+        <div class="stat-card">
+          <div class="stat-val" id="stat-domains">234</div>
+          <div class="stat-lbl" data-i18n="stat.domains">Protein domains (Cohort 2)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="stat-muts">207,765</div>
+          <div class="stat-lbl" data-i18n="stat.muts">Proteolysis stability mutations</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">12</div>
+          <div class="stat-lbl" data-i18n="stat.models">Models &amp; hybrid baselines</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">3</div>
+          <div class="stat-lbl" data-i18n="stat.causal">Causal ablation architectures</div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn is-active" type="button" data-tab="layers" data-i18n="tab.layers">1. Layer-by-Layer Trajectories</button>
+      <button class="tab-btn" type="button" data-tab="domains" data-i18n="tab.domains">2. 234-Domain Scatter &amp; Table</button>
+      <button class="tab-btn" type="button" data-tab="benchmarks" data-i18n="tab.benchmarks">3. Dual-Assay &amp; Causal Ablation</button>
+    </nav>
+
+    <!-- Panel 1: Layer Trajectories -->
+    <section id="panel-layers" class="panel is-active">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title" data-i18n="layers.title">Layer-by-Layer Divergence: Natural (n=145) vs. De Novo (n=89)</h2>
+            <p class="card-sub" data-i18n="layers.sub">
+              Inspect how intermediate vs. final transformer layers score stabilizing (beneficial) versus destabilizing (deleterious) mutations. Hover any layer point to read exact published summary values.
+            </p>
+          </div>
+          <div class="legend">
+            <span class="legend-item"><span class="swatch" style="background: var(--nat);"></span><span data-i18n="leg.nat145">Natural domains (n = 145)</span></span>
+            <span class="legend-item"><span class="swatch" style="background: var(--dn);"></span><span data-i18n="leg.dn89">De novo domains (n = 89)</span></span>
+          </div>
+        </div>
+
+        <div class="controls">
+          <label class="control-group">
+            <span data-i18n="ctrl.model">Model</span>
+            <select id="layer-model">
+              <option value="esm2_3B">ESM-2 3B (36 layers)</option>
+              <option value="esm2_650M">ESM-2 650M (33 layers)</option>
+              <option value="esm2_150M">ESM-2 150M (30 layers)</option>
+            </select>
+          </label>
+          <label class="control-group">
+            <span data-i18n="ctrl.metric">Metric</span>
+            <select id="layer-metric">
+              <option value="imp">Stabilizing AUROC (imp)</option>
+              <option value="brk">Destabilizing AUROC (brk)</option>
+              <option value="hit20">Top-20 Stabilizing Hit Rate (hit20)</option>
+              <option value="ppl">Perplexity (ppl)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="chart-wrap">
+          <svg id="layer-svg" class="viz" viewBox="0 0 880 340" role="img" aria-label="Layer trajectory chart"></svg>
+        </div>
+        <div id="layer-readout" class="tooltip-bar">Loading published layer summary data…</div>
+      </div>
+    </section>
+
+    <!-- Panel 2: Per-Domain Scatter & Table -->
+    <section id="panel-domains" class="panel">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title" data-i18n="dom.title">Per-Domain Model Comparison (234 Domains · 207,765 Mutations)</h2>
+            <p class="card-sub" data-i18n="dom.sub">
+              Compare any two models across all 137 Natural and 97 De Novo domains in cohortC_nat_vs_denovo_per_domain_esm2_mpnn.tsv. Click any point or row to inspect all 12 model scores for that domain.
+            </p>
+          </div>
+          <div class="legend">
+            <span class="legend-item"><span class="swatch" style="background: var(--nat);"></span><span data-i18n="leg.nat137">Natural (n = 137)</span></span>
+            <span class="legend-item"><span class="swatch" style="background: var(--dn);"></span><span data-i18n="leg.dn97">De Novo (n = 97)</span></span>
+          </div>
+        </div>
+
+        <div class="controls">
+          <label class="control-group">
+            <span>X</span>
+            <select id="scatter-x"></select>
+          </label>
+          <label class="control-group">
+            <span>Y</span>
+            <select id="scatter-y"></select>
+          </label>
+          <label class="control-group">
+            <span data-i18n="ctrl.metric">Metric</span>
+            <select id="scatter-metric">
+              <option value="imp">Stabilizing AUROC (imp)</option>
+              <option value="brk">Destabilizing AUROC (brk)</option>
+            </select>
+          </label>
+          <label class="control-group">
+            <span data-i18n="ctrl.origin">Origin</span>
+            <select id="domain-origin">
+              <option value="all">All (234)</option>
+              <option value="Natural">Natural (137)</option>
+              <option value="DeNovo">De Novo (97)</option>
+            </select>
+          </label>
+          <input id="domain-search" type="search" placeholder="Search domain PDB ID…">
+          <button id="export-csv" class="btn" type="button" data-i18n="btn.export">Export Filtered CSV</button>
+        </div>
+
+        <div class="split-grid">
+          <div>
+            <div class="chart-wrap">
+              <svg id="scatter-svg" class="viz" viewBox="0 0 560 420" role="img" aria-label="Per-domain scatter plot"></svg>
+            </div>
+            <div id="scatter-readout" class="tooltip-bar">Hover or click any domain dot to inspect exact scores.</div>
+          </div>
+
+          <div>
+            <div id="domain-detail" class="card" style="margin-bottom: 0; background: var(--surface-subtle);">
+              <h3 class="card-title" style="font-size: 1.05rem;" id="detail-name">Select a domain</h3>
+              <p class="card-sub" id="detail-meta" style="margin-bottom: 0.75rem;">Click any point on the scatter plot or any row below.</p>
+              <div id="detail-bars" style="display: grid; gap: 0.42rem;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head" style="margin-bottom: 0.65rem;">
+          <div>
+            <h3 class="card-title" style="font-size: 1.1rem;" data-i18n="tbl.title">Filtered Domains Table</h3>
+            <p class="card-sub" id="table-count"></p>
+          </div>
+        </div>
+        <div class="table-wrap" style="max-height: 400px; overflow-y: auto;">
+          <table id="domains-table">
+            <thead>
+              <tr>
+                <th data-sort="domain">Domain</th>
+                <th data-sort="origin">Origin</th>
+                <th data-sort="n">Mutations</th>
+                <th data-sort="n_bp">Stabilizing</th>
+                <th data-sort="xVal" id="th-x">Model X</th>
+                <th data-sort="yVal" id="th-y">Model Y</th>
+                <th data-sort="diff">Y &minus; X</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 3: Dual-Assay & Causal Ablation -->
+    <section id="panel-benchmarks" class="panel">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title" data-i18n="causal.title">Cross-Architecture Causal Ablation (Late FFN vs. Late Attention)</h2>
+            <p class="card-sub" data-i18n="causal.sub">
+              Exact summary deltas from cross_arch_causal_summary.json across ESM-2 650M, ESM-2 3B (norm-matched), and autoregressive RITA-XL 1.2B comparing Natural (n=145) vs. De Novo (n=89) stabilizing AUROC shifts.
+            </p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="causal-table">
+            <thead>
+              <tr>
+                <th>Architecture</th>
+                <th>Condition</th>
+                <th>Natural imp</th>
+                <th>&Delta; Natural</th>
+                <th>De Novo imp</th>
+                <th>&Delta; De Novo</th>
+                <th>Interaction &Delta;</th>
+                <th>Natural brk</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title" data-i18n="pg.title">ProteinGym 10 Dual-Assay Activity-Preserving Stability Benchmarks</h2>
+            <p class="card-sub" data-i18n="pg.sub">
+              Stabilizing AUROC restricted to mutations that preserve biological activity/binding across 10 dual-assay proteins (proteingym_10dual_assay_activity_preserving.tsv).
+            </p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="pg-table">
+            <thead>
+              <tr>
+                <th>UniProt</th>
+                <th>Assay</th>
+                <th>Act-Preserved</th>
+                <th>ESM-2 8M</th>
+                <th>ESM-2 150M</th>
+                <th>ESM-2 650M</th>
+                <th>ESM-2 3B</th>
+                <th>ESM-2 15B</th>
+                <th>GEMME</th>
+                <th>ProteinMPNN</th>
+                <th>ESM-IF1</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <span data-i18n="footer.note">Data sourced verbatim from published public repository plm-frustration-inverse-scaling (MIT / CC BY 4.0) · Zero tracking or cookies.</span>
+    <a href="../index.html" data-i18n="footer.back">&larr; Back to Zhida Xu Academic Homepage</a>
+  </footer>
+
+  <script>
+    const I18N = {
+      en: {
+        'brand.home': 'Zhida Xu',
+        'brand.app': 'PLM Frustration Explorer',
+        'hero.kicker': 'Interactive Open Data Atlas · Zenodo 10.5281/zenodo.25737502',
+        'hero.title': 'Evolutionary Frustration & Protein Language Model Inverse Scaling',
+        'hero.lead': 'Explore verified, publicly archived benchmark tables comparing natural and de novo protein domains across ESM-2 (8M–15B), ESMC (300M–6B), ProteinMPNN, layer-by-layer probes, ProteinGym dual-assay activity-preserving mutations, and cross-architecture causal FFN vs. attention ablations.',
+        'stat.domains': 'Protein domains (Cohort 2)',
+        'stat.muts': 'Proteolysis stability mutations',
+        'stat.models': 'Models & hybrid baselines',
+        'stat.causal': 'Causal ablation architectures',
+        'tab.layers': '1. Layer-by-Layer Trajectories',
+        'tab.domains': '2. 234-Domain Scatter & Table',
+        'tab.benchmarks': '3. Dual-Assay & Causal Ablation',
+        'layers.title': 'Layer-by-Layer Divergence: Natural (n=145) vs. De Novo (n=89)',
+        'layers.sub': 'Inspect how intermediate vs. final transformer layers score stabilizing (beneficial) versus destabilizing (deleterious) mutations. Hover any layer point to read exact published summary values.',
+        'leg.nat145': 'Natural domains (n = 145)',
+        'leg.dn89': 'De novo domains (n = 89)',
+        'leg.nat137': 'Natural (n = 137)',
+        'leg.dn97': 'De Novo (n = 97)',
+        'ctrl.model': 'Model',
+        'ctrl.metric': 'Metric',
+        'ctrl.origin': 'Origin',
+        'dom.title': 'Per-Domain Model Comparison (234 Domains · 207,765 Mutations)',
+        'dom.sub': 'Compare any two models across all 137 Natural and 97 De Novo domains in cohortC_nat_vs_denovo_per_domain_esm2_mpnn.tsv. Click any point or row to inspect all 12 model scores for that domain.',
+        'btn.export': 'Export Filtered CSV',
+        'tbl.title': 'Filtered Domains Table',
+        'causal.title': 'Cross-Architecture Causal Ablation (Late FFN vs. Late Attention)',
+        'causal.sub': 'Exact summary deltas from cross_arch_causal_summary.json across ESM-2 650M, ESM-2 3B (norm-matched), and autoregressive RITA-XL 1.2B comparing Natural (n=145) vs. De Novo (n=89) stabilizing AUROC shifts.',
+        'pg.title': 'ProteinGym 10 Dual-Assay Activity-Preserving Stability Benchmarks',
+        'pg.sub': 'Stabilizing AUROC restricted to mutations that preserve biological activity/binding across 10 dual-assay proteins (proteingym_10dual_assay_activity_preserving.tsv).',
+        'footer.note': 'Data sourced verbatim from published public repository plm-frustration-inverse-scaling (MIT / CC BY 4.0) · Zero tracking or cookies.',
+        'footer.back': '← Back to Zhida Xu Academic Homepage'
+      },
+      zh: {
+        'brand.home': '徐志达',
+        'brand.app': 'PLM 演化受挫与反向缩放交互图谱',
+        'hero.kicker': '公开科研数据交互浏览器 · Zenodo 10.5281/zenodo.25737502',
+        'hero.title': '演化受挫与蛋白质语言模型反向缩放交互浏览器',
+        'hero.lead': '直接交互探索已公开归档的基准数据表：涵盖天然与从头设计蛋白结构域在 ESM-2 (8M–15B)、ESMC (300M–6B)、ProteinMPNN 下的逐层探测轨迹、234 个结构域逐点对比、ProteinGym 双测定活性保留突变及跨架构因果消融结果。',
+        'stat.domains': '蛋白结构域（队列 2）',
+        'stat.muts': '蛋白水解稳定性突变数',
+        'stat.models': '模型与混合基线数',
+        'stat.causal': '跨架构因果消融模型',
+        'tab.layers': '1. 逐层反向缩放轨迹',
+        'tab.domains': '2. 234 结构域散点与检索表',
+        'tab.benchmarks': '3. 双测定与因果消融基准',
+        'layers.title': 'Transformer 逐层分化：天然蛋白 (n=145) vs. 从头设计蛋白 (n=89)',
+        'layers.sub': '观察中间层与末层对稳定化（有益）与去稳定化（有害）突变的判别能力变化。悬停任意层节点即可查看已发布精确均值。',
+        'leg.nat145': '天然结构域 (n = 145)',
+        'leg.dn89': '从头设计结构域 (n = 89)',
+        'leg.nat137': '天然 (n = 137)',
+        'leg.dn97': '从头设计 (n = 97)',
+        'ctrl.model': '模型',
+        'ctrl.metric': '指标',
+        'ctrl.origin': '来源',
+        'dom.title': '234 个结构域模型逐点对比（共 207,765 突变）',
+        'dom.sub': '自由选择任意两个模型作 X/Y 轴对比（数据直读自公开表 cohortC_nat_vs_denovo_per_domain_esm2_mpnn.tsv）。点击任意散点或表格行可查看该结构域在全部 12 个模型上的得分。',
+        'btn.export': '导出筛选 CSV',
+        'tbl.title': '筛选结构域明细表',
+        'causal.title': '跨架构因果消融（末层 FFN vs. 末层 Attention）',
+        'causal.sub': '直读自 cross_arch_causal_summary.json，展示 ESM-2 650M、ESM-2 3B（范数匹配）与自回归 RITA-XL 1.2B 在天然 (n=145) 与从头设计 (n=89) 蛋白上的稳定化 AUROC 变化量。',
+        'pg.title': 'ProteinGym 10 组双测定活性保留稳定性基准',
+        'pg.sub': '限定于保留生物活性/结合能力的突变集合（proteingym_10dual_assay_activity_preserving.tsv），比较 ESM-2 全尺度、GEMME、ProteinMPNN 与 ESM-IF1。',
+        'footer.note': '全部数据直读自已公开发布仓库 plm-frustration-inverse-scaling（MIT / CC BY 4.0）· 零 Cookie 与零追踪。',
+        'footer.back': '← 返回徐志达学术主页'
+      }
+    };
+
+    let DATA = null;
+    let selectedDomain = null;
+    let sortKey = 'diff';
+    let sortDir = -1;
+
+    function applyLang(lang) {
+      document.documentElement.setAttribute('data-lang', lang);
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      try { localStorage.setItem('zx-lang', lang); } catch (e) {}
+      const dict = I18N[lang] || I18N.en;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[k]) el.textContent = dict[k];
+      });
+      document.getElementById('lang-btn').textContent = lang === 'zh' ? 'EN' : '中文';
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      try { localStorage.setItem('zx-theme', theme); } catch (e) {}
+      document.getElementById('theme-btn').textContent = theme === 'dark' ? 'Light' : 'Dark';
+    }
+
+    function fmt(v, d = 3) {
+      return v === null || v === undefined || Number.isNaN(v) ? '—' : Number(v).toFixed(d);
+    }
+
+    function fmtSigned(v, d = 3) {
+      if (v === null || v === undefined || Number.isNaN(v)) return '—';
+      const n = Number(v);
+      return (n >= 0 ? '+' : '') + n.toFixed(d);
+    }
+
+    function cssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function renderLayerChart() {
+      if (!DATA) return;
+      const model = document.getElementById('layer-model').value;
+      const metric = document.getElementById('layer-metric').value;
+      const series = DATA.layers[model];
+      const nat = series.natural;
+      const dn = series.denovo;
+
+      const svg = document.getElementById('layer-svg');
+      const W = 880, H = 340, pad = { l: 58, r: 24, t: 22, b: 44 };
+      const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+
+      const vals = [...nat, ...dn].map(d => d[metric]).filter(v => v !== null);
+      let minV = Math.min(...vals), maxV = Math.max(...vals);
+      const margin = (maxV - minV) * 0.12 || 0.05;
+      minV = Math.max(0, minV - margin);
+      maxV = maxV + margin;
+      const maxL = Math.max(...nat.map(d => d.layer), ...dn.map(d => d.layer));
+
+      const x = l => pad.l + ((l - 1) / Math.max(1, maxL - 1)) * pw;
+      const y = v => pad.t + ph - ((v - minV) / (maxV - minV)) * ph;
+
+      const natCol = cssVar('--nat'), dnCol = cssVar('--dn'), borderCol = cssVar('--border'), mutedCol = cssVar('--ink-muted');
+
+      let html = '';
+      // Grid lines
+      for (let i = 0; i <= 4; i++) {
+        const gv = minV + (i / 4) * (maxV - minV);
+        const gy = y(gv);
+        html += `<line x1="${pad.l}" y1="${gy.toFixed(1)}" x2="${W - pad.r}" y2="${gy.toFixed(1)}" stroke="${borderCol}" stroke-dasharray="3 3"/>`;
+        html += `<text x="${pad.l - 8}" y="${(gy + 4).toFixed(1)}" text-anchor="end" fill="${mutedCol}" font-size="11" font-family="JetBrains Mono,monospace">${gv.toFixed(metric === 'ppl' ? 1 : 2)}</text>`;
+      }
+      // X axis ticks
+      const step = maxL > 30 ? 5 : 4;
+      for (let l = 1; l <= maxL; l++) {
+        if (l === 1 || l === maxL || l % step === 0) {
+          html += `<text x="${x(l).toFixed(1)}" y="${H - 14}" text-anchor="middle" fill="${mutedCol}" font-size="11" font-family="JetBrains Mono,monospace">L${l}</text>`;
+        }
+      }
+      // Chance line 0.5 for AUROC
+      if ((metric === 'imp' || metric === 'brk') && minV < 0.5 && maxV > 0.5) {
+        const y50 = y(0.5);
+        html += `<line x1="${pad.l}" y1="${y50.toFixed(1)}" x2="${W - pad.r}" y2="${y50.toFixed(1)}" stroke="${mutedCol}" stroke-width="1" stroke-dasharray="6 4"/>`;
+      }
+
+      const pathOf = arr => arr.map((d, i) => `${i === 0 ? 'M' : 'L'}${x(d.layer).toFixed(1)},${y(d[metric]).toFixed(1)}`).join(' ');
+      html += `<path d="${pathOf(nat)}" fill="none" stroke="${natCol}" stroke-width="2.4"/>`;
+      html += `<path d="${pathOf(dn)}" fill="none" stroke="${dnCol}" stroke-width="2.4"/>`;
+
+      nat.forEach((d, idx) => {
+        const d2 = dn[idx];
+        const cx = x(d.layer).toFixed(1);
+        html += `<circle cx="${cx}" cy="${y(d[metric]).toFixed(1)}" r="4" fill="${natCol}" data-layer-idx="${idx}" style="cursor:pointer"/>`;
+        if (d2) {
+          html += `<circle cx="${cx}" cy="${y(d2[metric]).toFixed(1)}" r="4" fill="${dnCol}" data-layer-idx="${idx}" style="cursor:pointer"/>`;
+        }
+      });
+
+      svg.innerHTML = html;
+
+      const updateReadout = idx => {
+        const nRow = nat[idx], dRow = dn[idx];
+        if (!nRow) return;
+        const gap = dRow && nRow[metric] != null && dRow[metric] != null ? nRow[metric] - dRow[metric] : null;
+        document.getElementById('layer-readout').innerHTML =
+          `<span><strong>${model} · Layer ${nRow.layer} / ${maxL}</strong></span>` +
+          `<span style="color:var(--nat)">Natural (${metric}): ${fmt(nRow[metric], metric === 'ppl' ? 2 : 4)}</span>` +
+          `<span style="color:var(--dn)">De Novo (${metric}): ${dRow ? fmt(dRow[metric], metric === 'ppl' ? 2 : 4) : '—'}</span>` +
+          `<span>Gap (Nat &minus; DN): ${fmtSigned(gap, metric === 'ppl' ? 2 : 4)}</span>`;
+      };
+
+      svg.querySelectorAll('circle[data-layer-idx]').forEach(c => {
+        c.addEventListener('mouseenter', () => updateReadout(Number(c.getAttribute('data-layer-idx'))));
+        c.addEventListener('click', () => updateReadout(Number(c.getAttribute('data-layer-idx'))));
+      });
+      updateReadout(nat.length - 1);
+    }
+
+    function getFilteredDomains() {
+      const xModel = document.getElementById('scatter-x').value;
+      const yModel = document.getElementById('scatter-y').value;
+      const metric = document.getElementById('scatter-metric').value;
+      const origin = document.getElementById('domain-origin').value;
+      const q = document.getElementById('domain-search').value.trim().toLowerCase();
+
+      return DATA.domains
+        .filter(d => (origin === 'all' || d.origin === origin) && (!q || d.domain.toLowerCase().includes(q)))
+        .map(d => {
+          const xv = d[metric][xModel];
+          const yv = d[metric][yModel];
+          return { ...d, xVal: xv, yVal: yv, diff: (xv != null && yv != null) ? yv - xv : null };
+        });
+    }
+
+    function renderDomainDetail(dom) {
+      if (!dom) return;
+      selectedDomain = dom.domain;
+      const metric = document.getElementById('scatter-metric').value;
+      document.getElementById('detail-name').textContent = `${dom.domain} (${dom.origin})`;
+      document.getElementById('detail-meta').textContent = `n = ${dom.n.toLocaleString()} mutations · ${dom.n_bp} stabilizing · Metric: ${metric === 'imp' ? 'Stabilizing AUROC (imp)' : 'Destabilizing AUROC (brk)'}`;
+      const bars = DATA.meta.models.map(m => {
+        const val = dom[metric][m.id];
+        const pct = val != null ? Math.max(0, Math.min(100, val * 100)) : 0;
+        const barCol = dom.is_nat ? 'var(--nat)' : 'var(--dn)';
+        return `<div style="display:grid;grid-template-columns:138px 1fr 48px;gap:0.45rem;align-items:center;font-size:0.78rem;">
+          <span class="mono" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${m.label}</span>
+          <div style="height:8px;background:var(--border);border-radius:999px;overflow:hidden;">
+            <div style="width:${pct.toFixed(1)}%;height:100%;background:${barCol};"></div>
+          </div>
+          <span class="mono" style="text-align:right;">${fmt(val, 3)}</span>
+        </div>`;
+      }).join('');
+      document.getElementById('detail-bars').innerHTML = bars;
+    }
+
+    function renderDomainsView() {
+      if (!DATA) return;
+      const xModel = document.getElementById('scatter-x').value;
+      const yModel = document.getElementById('scatter-y').value;
+      const xLabel = DATA.meta.models.find(m => m.id === xModel)?.label || xModel;
+      const yLabel = DATA.meta.models.find(m => m.id === yModel)?.label || yModel;
+      document.getElementById('th-x').textContent = xLabel;
+      document.getElementById('th-y').textContent = yLabel;
+
+      const rows = getFilteredDomains();
+      rows.sort((a, b) => {
+        const av = a[sortKey], bv = b[sortKey];
+        if (av == null && bv == null) return 0;
+        if (av == null) return 1;
+        if (bv == null) return -1;
+        if (typeof av === 'string') return av.localeCompare(bv) * sortDir;
+        return (av - bv) * sortDir;
+      });
+
+      // Scatter SVG
+      const svg = document.getElementById('scatter-svg');
+      const W = 560, H = 420, pad = { l: 54, r: 22, t: 18, b: 44 };
+      const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+      const vals = rows.flatMap(r => [r.xVal, r.yVal]).filter(v => v != null);
+      const minV = vals.length ? Math.max(0, Math.min(...vals, 0.2) - 0.04) : 0;
+      const maxV = vals.length ? Math.min(1, Math.max(...vals, 0.9) + 0.04) : 1;
+      const sx = v => pad.l + ((v - minV) / (maxV - minV)) * pw;
+      const sy = v => pad.t + ph - ((v - minV) / (maxV - minV)) * ph;
+
+      const natCol = cssVar('--nat'), dnCol = cssVar('--dn'), borderCol = cssVar('--border'), mutedCol = cssVar('--ink-muted'), inkCol = cssVar('--ink');
+      let html = '';
+      for (let i = 0; i <= 4; i++) {
+        const gv = minV + (i / 4) * (maxV - minV);
+        const gx = sx(gv), gy = sy(gv);
+        html += `<line x1="${pad.l}" y1="${gy.toFixed(1)}" x2="${W - pad.r}" y2="${gy.toFixed(1)}" stroke="${borderCol}" stroke-dasharray="3 3"/>`;
+        html += `<line x1="${gx.toFixed(1)}" y1="${pad.t}" x2="${gx.toFixed(1)}" y2="${H - pad.b}" stroke="${borderCol}" stroke-dasharray="3 3"/>`;
+        html += `<text x="${pad.l - 7}" y="${(gy + 4).toFixed(1)}" text-anchor="end" fill="${mutedCol}" font-size="10.5" font-family="JetBrains Mono,monospace">${gv.toFixed(2)}</text>`;
+        html += `<text x="${gx.toFixed(1)}" y="${H - 24}" text-anchor="middle" fill="${mutedCol}" font-size="10.5" font-family="JetBrains Mono,monospace">${gv.toFixed(2)}</text>`;
+      }
+      // Diagonal y=x
+      html += `<line x1="${sx(minV).toFixed(1)}" y1="${sy(minV).toFixed(1)}" x2="${sx(maxV).toFixed(1)}" y2="${sy(maxV).toFixed(1)}" stroke="${mutedCol}" stroke-dasharray="5 4" stroke-width="1.2"/>`;
+      html += `<text x="${pad.l + pw / 2}" y="${H - 5}" text-anchor="middle" fill="${inkCol}" font-size="11.5" font-weight="600">${xLabel}</text>`;
+      html += `<text x="15" y="${pad.t + ph / 2}" text-anchor="middle" transform="rotate(-90 15 ${pad.t + ph / 2})" fill="${inkCol}" font-size="11.5" font-weight="600">${yLabel}</text>`;
+
+      rows.forEach((r, idx) => {
+        if (r.xVal == null || r.yVal == null) return;
+        const col = r.is_nat ? natCol : dnCol;
+        const isSel = r.domain === selectedDomain;
+        html += `<circle cx="${sx(r.xVal).toFixed(1)}" cy="${sy(r.yVal).toFixed(1)}" r="${isSel ? 6.5 : 4.2}" fill="${col}" fill-opacity="${isSel ? 1 : 0.72}" stroke="${isSel ? inkCol : 'none'}" stroke-width="${isSel ? 2 : 0}" data-row-idx="${idx}" style="cursor:pointer"/>`;
+      });
+      svg.innerHTML = html;
+
+      svg.querySelectorAll('circle[data-row-idx]').forEach(c => {
+        c.addEventListener('mouseenter', () => {
+          const r = rows[Number(c.getAttribute('data-row-idx'))];
+          document.getElementById('scatter-readout').innerHTML =
+            `<span><strong>${r.domain}</strong> (${r.origin}, n=${r.n})</span>` +
+            `<span>${xLabel}: ${fmt(r.xVal)}</span>` +
+            `<span>${yLabel}: ${fmt(r.yVal)}</span>` +
+            `<span>Y &minus; X: ${fmtSigned(r.diff)}</span>`;
+        });
+        c.addEventListener('click', () => {
+          const r = rows[Number(c.getAttribute('data-row-idx'))];
+          renderDomainDetail(r);
+          renderDomainsView();
+        });
+      });
+
+      // Summary stats + Table
+      const natRows = rows.filter(r => r.is_nat && r.diff != null);
+      const dnRows = rows.filter(r => !r.is_nat && r.diff != null);
+      const mean = arr => arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : null;
+      document.getElementById('table-count').textContent =
+        `Showing ${rows.length} domains · Mean (Y − X): Natural ${fmtSigned(mean(natRows.map(r => r.diff)))} | De Novo ${fmtSigned(mean(dnRows.map(r => r.diff)))}`;
+
+      const tbody = document.querySelector('#domains-table tbody');
+      tbody.innerHTML = rows.map((r, idx) => `
+        <tr data-row-idx="${idx}" class="${r.domain === selectedDomain ? 'is-selected' : ''}">
+          <td class="mono">${r.domain}</td>
+          <td><span class="badge ${r.is_nat ? 'badge-nat' : 'badge-dn'}">${r.origin}</span></td>
+          <td class="mono">${r.n.toLocaleString()}</td>
+          <td class="mono">${r.n_bp}</td>
+          <td class="mono">${fmt(r.xVal)}</td>
+          <td class="mono">${fmt(r.yVal)}</td>
+          <td class="mono ${r.diff >= 0 ? 'pos' : 'neg'}">${fmtSigned(r.diff)}</td>
+        </tr>
+      `).join('');
+
+      tbody.querySelectorAll('tr[data-row-idx]').forEach(tr => {
+        tr.addEventListener('click', () => {
+          const r = rows[Number(tr.getAttribute('data-row-idx'))];
+          renderDomainDetail(r);
+          renderDomainsView();
+        });
+      });
+
+      if (!selectedDomain && rows.length) {
+        renderDomainDetail(rows[0]);
+      }
+    }
+
+    function renderBenchmarks() {
+      // Causal table
+      const cBody = document.querySelector('#causal-table tbody');
+      const archLabels = {
+        esm2_650M: 'ESM-2 650M',
+        esm2_3B_norm_matched: 'ESM-2 3B (norm-matched)',
+        'rita_xl_1.2B': 'RITA-XL 1.2B (autoregressive)'
+      };
+      const rows = [];
+      for (const [arch, conds] of Object.entries(DATA.causal)) {
+        for (const [cond, v] of Object.entries(conds)) {
+          rows.push(`<tr>
+            <td><strong>${archLabels[arch] || arch}</strong></td>
+            <td class="mono">${cond}</td>
+            <td class="mono">${fmt(v.nat_imp)}</td>
+            <td class="mono ${v.nat_d_imp >= 0 ? 'pos' : 'neg'}">${fmtSigned(v.nat_d_imp)}</td>
+            <td class="mono">${fmt(v.dn_imp)}</td>
+            <td class="mono ${v.dn_d_imp >= 0 ? 'pos' : 'neg'}">${fmtSigned(v.dn_d_imp)}</td>
+            <td class="mono ${v.int_d_imp >= 0 ? 'pos' : 'neg'}">${fmtSigned(v.int_d_imp)}</td>
+            <td class="mono">${fmt(v.nat_brk)}</td>
+          </tr>`);
+        }
+      }
+      cBody.innerHTML = rows.join('');
+
+      // ProteinGym dual-assay table
+      const pgBody = document.querySelector('#pg-table tbody');
+      const cols = ['ESM2_8M', 'ESM2_150M', 'ESM2_650M', 'ESM2_3B', 'ESM2_15B', 'GEMME', 'ProteinMPNN', 'ESM-IF1'];
+      pgBody.innerHTML = DATA.proteingym_dual.map(r => `
+        <tr>
+          <td class="mono"><strong>${r.uniprot}</strong></td>
+          <td>${r.assay}</td>
+          <td class="mono">${r.n_act_pres.toLocaleString()} (${r.n_act_pres_bp} stab.)</td>
+          ${cols.map(c => `<td class="mono">${fmt(r.imp_actpres[c])}</td>`).join('')}
+        </tr>
+      `).join('');
+    }
+
+    function exportCsv() {
+      const xModel = document.getElementById('scatter-x').value;
+      const yModel = document.getElementById('scatter-y').value;
+      const metric = document.getElementById('scatter-metric').value;
+      const rows = getFilteredDomains();
+      const header = ['domain', 'origin', 'n_mutations', 'n_stabilizing', `${xModel}_${metric}`, `${yModel}_${metric}`, 'y_minus_x'];
+      const lines = [header.join(',')].concat(rows.map(r => [r.domain, r.origin, r.n, r.n_bp, r.xVal ?? '', r.yVal ?? '', r.diff != null ? r.diff.toFixed(4) : ''].join(',')));
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `plm_frustration_${xModel}_vs_${yModel}_${metric}.csv`;
+      a.click();
+    }
+
+    async function init() {
+      applyLang(document.documentElement.getAttribute('data-lang') || 'en');
+      applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+
+      document.getElementById('lang-btn').addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-lang') || 'en';
+        applyLang(cur === 'zh' ? 'en' : 'zh');
+      });
+      document.getElementById('theme-btn').addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme') || 'light';
+        applyTheme(cur === 'dark' ? 'light' : 'dark');
+        renderLayerChart();
+        renderDomainsView();
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('is-active'));
+          document.querySelectorAll('.panel').forEach(p => p.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          document.getElementById('panel-' + btn.getAttribute('data-tab')).classList.add('is-active');
+        });
+      });
+
+      const res = await fetch('./data/explorer_data.json');
+      DATA = await res.json();
+
+      document.getElementById('stat-domains').textContent = DATA.meta.n_domains;
+      document.getElementById('stat-muts').textContent = DATA.meta.total_mutations.toLocaleString();
+
+      const selX = document.getElementById('scatter-x');
+      const selY = document.getElementById('scatter-y');
+      DATA.meta.models.forEach(m => {
+        selX.add(new Option(m.label, m.id));
+        selY.add(new Option(m.label, m.id));
+      });
+      selX.value = 'esm2_3B';
+      selY.value = 'mpnn_van';
+
+      ['layer-model', 'layer-metric'].forEach(id => document.getElementById(id).addEventListener('change', renderLayerChart));
+      ['scatter-x', 'scatter-y', 'scatter-metric', 'domain-origin'].forEach(id => document.getElementById(id).addEventListener('change', renderDomainsView));
+      document.getElementById('domain-search').addEventListener('input', renderDomainsView);
+      document.getElementById('export-csv').addEventListener('click', exportCsv);
+
+      document.querySelectorAll('#domains-table th[data-sort]').forEach(th => {
+        th.addEventListener('click', () => {
+          const k = th.getAttribute('data-sort');
+          if (sortKey === k) sortDir *= -1;
+          else { sortKey = k; sortDir = k === 'domain' || k === 'origin' ? 1 : -1; }
+          renderDomainsView();
+        });
+      });
+
+      renderLayerChart();
+      renderDomainsView();
+      renderBenchmarks();
+    }
+
+    init().catch(err => {
+      document.getElementById('layer-readout').textContent = 'Failed to load data: ' + err.message;
+    });
+  </script>
+</body>
+</html>
